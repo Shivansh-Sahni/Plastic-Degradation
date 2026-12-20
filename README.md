@@ -1,44 +1,67 @@
-# Plastic Degradation Project
+# Plastic degradation · protein sequence benchmarks
 
-## Project Overview
-This project is dedicated to enhancing the understanding and effectiveness of plastic degradation through the application of advanced artificial intelligence (AI) and machine learning (ML) techniques. The research focuses on integrating biological data with computational models to develop innovative solutions for mitigating the environmental impact of plastics.
+How well can a classifier distinguish proteins listed in PlasticDB or PMBD from randomly sampled bacterial proteins when related sequences stay in the same fold?
 
-## Objective
-The primary objective of this project is to advance the field of plastic degradation by developing and refining machine learning models that can predict and optimize the degradation of various types of plastics. The project seeks to bridge the gap between computational predictions and biological processes, aiming to provide a more comprehensive understanding of how different plastics can be effectively degraded.
+This repository contains the historical dataset, an audit, reproducible logistic regression baselines, and a sequence benchmark with MMseqs2 clustering. The main finding is that **the choice of holdout changes the result**. Taxonomy helps when identical sequences stay together, but the sequence-only model performs better when entire taxonomic families are held out.
 
-## Key Components
+[Run the checks](#quickstart) · [Explore the data](data/README.md) · [Read the methods](docs/METHODS.md) · [Inspect all results](results/README.md)
 
-### Machine Learning Models
-This project utilizes a range of machine learning algorithms, including:
-- **Bidirectional Long Short-Term Memory (BILSTM)**
-- **Convolutional Neural Networks (CNNs)**
-- **Recurrent Neural Networks (RNNs)**
-- **Random Forest Classifiers**
-- **K-Means Clustering**
+![Mean balanced accuracy across three folds. Holding out taxonomic families reduces the combined model from 96.5% to 66.6% and the sequence model from 95.5% to 92.9%.](docs/grouped-validation.svg)
 
-These models are designed to analyze complex datasets, predict degradation rates, and identify patterns in plastic degradation processes.
+[Source table for the figure](results/baselines/grouped_cross_validation_summary.csv) · [Individual folds](results/baselines/grouped_cross_validation.csv)
 
-### Data Integration
-The research incorporates extensive datasets from:
-- **PlasticDB**
-- **PMDB**
+## Sequence benchmark
 
-These databases provide valuable information on plastic types, degradation rates, and enzymatic activity. By integrating these datasets, the project ensures that the models are trained on comprehensive and relevant data, leading to more accurate and generalizable predictions.
+We collapsed 16,370 rows to 15,659 distinct sequences, then kept each MMseqs2 cluster in one outer fold. A separate inner split selected the model settings and classification threshold. The table pools held-out predictions from all three outer folds.
 
-### Biological Insights
-A crucial aspect of the project is its focus on connecting computational models with the underlying biological mechanisms of plastic degradation. This includes:
-- Examining the role of various enzymes, microorganisms, and genetic factors that contribute to the breakdown of plastics.
-- Linking biological insights with machine learning predictions to provide a holistic view of degradation processes.
+| Minimum identity for clustering | Clusters | Balanced accuracy | AUROC | Average precision | MCC |
+|---|---:|---:|---:|---:|---:|
+| 50% | 8,656 | 91.2% | 0.964 | 0.972 | 0.830 |
+| 30% | 6,748 | 85.7% | 0.937 | 0.943 | 0.715 |
 
-## Significance
-The significance of this project lies in its potential to address several critical gaps in current research:
+[Summary and intervals](results/benchmark/homology_benchmark_summary.csv) · [Fold settings](results/benchmark/homology_benchmark_folds.csv) · [Predictions](results/benchmark/homology_benchmark_predictions.csv) · [Cluster assignments](results/benchmark/homology_cluster_assignments.csv)
 
-- **Broader Plastic Type Analysis**: Many existing studies focus on a limited range of plastics. This project expands the scope by exploring the degradation of multiple plastic types, offering a more comprehensive understanding of how different materials respond to degradation processes.
-  
-- **Practical Implementation**: While many studies highlight theoretical models, this project emphasizes practical implementation by providing detailed guidelines for applying machine learning models to real-world scenarios. This includes insights into model training, evaluation, and deployment.
-  
-- **Market and Economic Considerations**: The project examines the market dynamics and economic feasibility of plastic degradation technologies. By analyzing these factors, the research aims to support the development of scalable and cost-effective solutions for plastic waste management.
-  
-- **Advanced Computational Techniques**: The project makes use of advanced computational libraries and techniques, such as TensorFlow, PyTorch, and Biopython, to enhance the analysis and modeling processes. This focus on cutting-edge tools ensures that the research is aligned with current technological advancements.
+> **What the scores mean**
+> The classifier separates historical database labels. The 8,000 random NCBI controls may include degraders. Only 122 rows name a plastic. These results cannot establish substrate specificity, degradation rate, or activity in a new protein. Independent biological validation remains open.
 
-By addressing these aspects, the project aims to make significant contributions to the field of plastic degradation. It seeks to provide actionable insights for researchers, practitioners, and policymakers, ultimately supporting efforts to mitigate the environmental impact of plastic waste.
+## Quickstart
+
+From the repository root, run the data audit with Python 3.11 or newer. It uses only the standard library.
+
+```sh
+PYTHONPATH=src python3 -m plastic_degradation data/processed/complete_data.csv
+```
+
+For the package, tests and saved-result checks, use Python 3.13. The verifier checks the input hash, sequence coverage, labels, folds, thresholds and point estimates. It runs without MMseqs2 or model training.
+
+```sh
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -c constraints.txt '.[ml]'
+python -m unittest discover -s tests -v
+plastic-verify
+```
+
+## Reproduce the experiments
+
+```sh
+plastic-baselines
+mmseqs version
+plastic-benchmark --data data/processed/complete_data.csv --output-dir runs/benchmark
+plastic-verify --results runs/benchmark
+```
+
+Only the clustering run needs the separate `mmseqs` executable. Outputs go to `runs/` so a fresh run leaves the reference tables intact. See [methods and environment](docs/METHODS.md) for versions, split definitions and uncertainty estimates.
+
+## Project guide
+
+| Location | What you can inspect |
+|---|---|
+| [Data and provenance](data/README.md) | Original exports, training snapshot, source limitations and label definitions |
+| [Python package](src/plastic_degradation/) | Audit, baseline comparisons, clustered evaluation, verification and screening summaries |
+| [Results](results/README.md) | Reference outputs and historical model agreement across eight protein families |
+| [Research integrity](governance/RESEARCH_INTEGRITY.md) | Evidence needed before interpreting a candidate as a confirmed degrader |
+| [Archive](archive/README.md) | Original exploratory scripts and reference collection |
+| [Contributing](CONTRIBUTING.md) | Development setup and checks for changes |
+
+The project has no declared software license. Source databases and third-party papers retain their respective terms. When referencing these results, identify the Git commit, dataset checksum and evaluation split.

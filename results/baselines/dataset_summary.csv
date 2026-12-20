@@ -1,0 +1,4 @@
+label,rows,unique_sequences,length_mean,length_sd,length_median,length_q1,length_q3,plastic_present,missing_any_taxonomy,duplicate_sequence_groups,conflicting_label_groups
+0,8000,7996,319.81325,247.39263684279896,278.0,166.0,402.0,0,207,,
+1,8370,7663,356.15543608124256,119.52489529287766,330.0,285.0,419.0,122,1687,,
+all,16370,15659,338.3950519242517,193.7579544695588,322.0,242.0,415.0,122,1894,419.0,0.0

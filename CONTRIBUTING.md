@@ -1,0 +1,15 @@
+# Contributing
+
+Start from the [quickstart](README.md#quickstart). Keep reusable code in `src/plastic_degradation/` and put regression tests in `tests/`. Use a regular package install and reinstall after editing, or set `PYTHONPATH=src` when testing the working tree.
+
+```sh
+export PYTHONPATH=src
+python -m unittest discover -s tests -v
+python -m plastic_degradation data/processed/complete_data.csv
+python -m plastic_degradation.verify
+python scripts/plot_results.py --check
+```
+
+For changes to evaluation, include the input digest, split unit, seeds, software versions and changed metrics. Write fresh outputs to `runs/`. Review changes against the reference CSVs before replacing anything in `results/`. Regenerate the chart with `python scripts/plot_results.py` if the grouped summary changes.
+
+Keep original exports and archived scripts intact. Do not add credentials, personal paths, unpublished manuscripts or serialized model objects. See the [reproducibility notes](governance/REPRODUCIBILITY.md) and [research integrity policy](governance/RESEARCH_INTEGRITY.md).
