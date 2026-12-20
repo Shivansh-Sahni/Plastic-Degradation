@@ -1,0 +1,6 @@
+* text=auto
+data/**/*.csv -text
+data/raw/** -text
+archive/** -text
+results/**/*.csv text eol=lf
+*.py text eol=lf

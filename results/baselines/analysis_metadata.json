@@ -1,0 +1,17 @@
+{
+  "rows": 16370,
+  "positive": 8370,
+  "sequence_length_ks_statistic": 0.3618688769414576,
+  "sequence_length_ks_pvalue": 0.0,
+  "evaluation_seed": 42,
+  "bootstrap_replicates": 250,
+  "input_sha256": "80a2c70e3815e9a6811456805cac49f669fe76004db17e5f9e664b5cdeb587b0",
+  "versions": {
+    "python": "3.13.7",
+    "numpy": "2.5.0",
+    "pandas": "3.0.6",
+    "scipy": "1.18.0",
+    "scikit_learn": "1.9.0"
+  },
+  "note": "Exact-sequence and organism grouping are leakage stress tests, not homology-clustered validation."
+}

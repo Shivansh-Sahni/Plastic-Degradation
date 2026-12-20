@@ -1,0 +1,9 @@
+family,rows,unique_sequences,duplicate_rows_by_sequence,unlabeled_minus_one
+bacterial_stress_regulator,30568,28561,2007,30568
+cutinase_acetylxylan_esterase,33081,31079,2002,33081
+cutinase_monofunctional,20388,19365,1023,20388
+epimerase,58538,56500,2038,58538
+esterase,31101,29356,1745,31101
+peptidase,37259,35689,1570,37259
+plant_biomass_hydrolase_esterase,48147,45771,2376,48147
+polyhydroxyalkanoate_depolymerase,24049,21999,2050,24049
