@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>PET assays · Explore a selection</title>
+<style>
+:root{--ink:#102e42;--muted:#506979;--teal:#006b62;--ochre:#a84916;--line:#d5e1e3;--bg:#f4f7f6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--bg);font-variant-numeric:tabular-nums}
+main{max-width:1150px;margin:auto;padding:28px 40px 42px}
+header{display:flex;justify-content:space-between;align-items:center;color:var(--teal);font-size:11px;font-weight:750;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--line);padding-bottom:15px}
+header span{display:flex;gap:10px;align-items:center}
+svg{width:34px;height:27px}
+h1{font:normal clamp(31px,4vw,52px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:23px 0 10px}
+p{margin:6px 0;color:var(--muted);max-width:850px}a{color:var(--teal)}
+button,select{font:inherit;color:inherit;border:1px solid #afc4c7;padding:9px 12px;background:#fff;border-radius:6px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #578ace;outline-offset:3px}
+nav{display:flex;gap:8px;margin:24px 0 17px}
+nav button{font-weight:650;font-size:14px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px;font-weight:600;flex:1}
+select{font-size:15px;min-width:110px;color:var(--ink);font-weight:500}
+.controls{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+[hidden]{display:none!important}
+#small{margin:15px 0 11px;font-size:13px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:#fff;padding:16px 19px;border:1px solid var(--line);border-radius:10px}
+.card strong{color:var(--color);font-weight:600}
+.value{display:block;color:var(--color);font-weight:700;font-size:34px;line-height:1.4;letter-spacing:-.025em}
+.track{height:5px;background:#e6edee;border-radius:4px;margin:6px 0}
+.track i{display:block;height:100%;background:var(--color);border-radius:4px}
+.detail{margin:17px 0 22px;font-size:15px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h2{margin:0;font:normal 25px/1.3 Georgia,serif}
+.hd label{flex:initial;flex-direction:row;align-items:center}
+.hd select{font-size:13px;padding:6px}
+.tablewrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:10px;margin:13px 0}
+table{border-collapse:collapse;width:100%;min-width:680px;text-align:right;font-size:14px}
+td,th{padding:10px 15px;border-bottom:1px solid #e4eced}
+th{font-size:12px;color:var(--muted);background:#eaf0f0}
+tr:last-child td{border:0}
+tr:hover td{background-color:#f5f9fa}
+th:first-child,td:first-child{text-align:left}
+td:first-child{font:12.5px/1.4 ui-monospace,Menlo,monospace}
+td:last-child{width:24%}
+td span{display:inline-block;padding:3px 8px;border-radius:5px;white-space:nowrap}
+td .film{background:#ffeadb;color:#8f3810;font-weight:650}
+td .powder{background:#d5f2ed;color:#005a50;font-weight:650}
+td .bar{background:linear-gradient(to right,#e1edf4 var(--pct),transparent var(--pct));display:block;text-align:right;border-radius:0;font-weight:600}
+aside,footer{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding-top:15px}
+@media(max-width:720px){main{padding:18px 16px}header{font-size:10px}header>span:last-child{display:none}nav button{flex:1;font-size:13px}label{min-width:42%}select{font-size:14px;width:100%;padding:8px}.controls{gap:9px}.summary{gap:6px}.card{padding:10px 8px}.card strong{font-size:12px;line-height:1.2;display:flex;min-height:32px;align-items:center}.value{font-size:clamp(18px,5vw,28px)}.hd{display:block}.hd label{margin-top:10px;max-width:225px}.hd select{width:auto}td,th{padding:8px 10px}h2{font-size:22px}#small{font-size:12.5px}}
+</style>
+<main>
+<header><span><svg viewBox="0 0 40 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9 15 2 27 9 27 23 15 30 3 23Z M8 12 15 8 M8 20 15 24 M22 12 22 20 M27 9 37 3"/></g><circle cx="37" cy="3" r="3" fill="currentColor"/></svg>PET hydrolysis &nbsp; / &nbsp; Evidence explorer</span><span>Two published panels &nbsp; · &nbsp; 54 settings</span></header>
+<h1>Which enzyme would you advance?</h1>
+<p id="question"></p>
+<nav aria-label="Study"><button id="repeat" aria-pressed="true">Repeat measurements</button><button id="forms" aria-pressed="false">Three PET materials</button></nav>
+<div class="controls">
+<label id="batchLabel">Earlier round<select id="batch"><option value="RND2">2 · 4 designs</option><option value="RND3" selected>3 · 30 designs</option><option value="RND4">4 · 24 designs</option></select></label>
+<label>Temperature<select id="temp"></select></label>
+<label><span id="phLabel">pH</span><select id="ph"></select></label>
+<label>Advance<select id="k"><option value="1">1 candidate</option><option value="2">2 candidates</option><option value="3">3 candidates</option></select></label>
+</div>
+<p id="small"></p>
+<div aria-live="polite">
+<div class="summary"><div class="card" style="--color:var(--ochre)"><strong>Film screen</strong><output class="value"></output><div class="track"><i></i></div></div><div class="card" style="--color:var(--teal)"><strong id="mat">Powder screen</strong><output class="value"></output><div class="track"><i></i></div></div><div class="card" style="--color:var(--muted)"><strong>Random selection</strong><output class="value"></output><div class="track"><i></i></div></div></div>
+<div id="detail" class="detail"></div></div>
+<div class="hd"><h2 id="tableTitle">Observed activity</h2>
+<label>Sort<select id="sort"><option value="3">Target activity</option><option value="1">Film screen</option><option value="2">Powder screen</option></select></label></div>
+<p id="units"></p>
+<div class="tablewrap" tabindex="0" aria-label="Scrollable measured results"><table><thead><tr><th id="idHeading">Design ID</th><th>Film</th><th id="sourceHeading">Powder</th><th id="targetHeading">Powder retest</th></tr></thead><tbody id="rows"></tbody></table></div>
+<aside id="notes"></aside>
+<footer>Measurements from <a href="https://doi.org/10.1038/s41467-026-78471-3">Norton-Baker et al. (2026)</a> and <a href="https://doi.org/10.1038/s41467-022-35237-x">Erickson et al. (2022)</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This reanalysis selects and compares reported values. These buffered tests do not measure removal from natural water.</footer>
+</main>
+<script>
+'use strict';
+const study=/*PAYLOAD*/;
+const el=id=>document.getElementById(id);
+let retest=true;
+function options(node,items,first){
+ node.replaceChildren(...items.map(([v,label])=>new Option(label,v)));node.value=first;
+}
+function mode(next){
+ retest=next;
+ el('batchLabel').hidden=!next;
+ el('repeat').setAttribute('aria-pressed',String(next));el('forms').setAttribute('aria-pressed',String(!next));
+ el('phLabel').textContent=next?'pH':'Buffer';
+ el('question').textContent=next?'Choose a screen and shortlist size. See how much of the best later crystalline powder result each strategy retains for previously tested TfCut2 designs.':'Compare two amorphous PET screens against crystalline powder at the same temperature and buffer. All three measurements come from the same 96-hour panel.';
+ options(el('temp'),(next?[50,70]:[30,40,50,60,70]).map(t=>[t,t+' °C']),next?'50':'30');
+ options(el('ph'),next?[4.5,5.5,6.5,7.5].map(p=>[p,p]):[['C6','Citrate · 6'],['NP7','Phosphate · 7'],['NP7.5','Phosphate · 7.5'],['H7.5','HEPES · 7.5'],['B8','Bicine · 8'],['G9','Glycine · 9']],next?'6.5':'NP7.5');
+ el('idHeading').textContent=next?'Round 5 design ID':'Enzyme ID';
+ el('sourceHeading').textContent=next?'Earlier powder':'Amorphous powder';
+ el('targetHeading').textContent=next?'Powder retest':'Crystalline powder';
+ el('mat').textContent=next?'Powder screen':'Amorphous powder';
+ el('units').textContent=next?'Mean of two wells in mM product per mg enzyme. Markers show each shortlist.':'Mean aromatic products in mg/L. Film readings at the reporting ceiling are marked 500+.';
+ el('notes').textContent='A check marks a selected entry. A tilde marks a tie across the cutoff. Retention averages over every way of breaking the tie. Random selection is the expected best result from a uniform shortlist. '+(next?'Earlier and later samples match by full amino acid sequence. Selection is conditional on being remeasured with complete activity data.':'Enzyme 204 is excluded because the film screen used a lower dose. The same enzymes recur across conditions.');
+ render();
+}
+function render(){
+ const key=[retest?el('batch').value:'D6',el('temp').value,el('ph').value].join('/');
+ const k=Number(el('k').value), rows=study.groups[key].slice(), scores=study.scores[key+'/'+k];
+ const top=Math.max(...rows.map(r=>r[3]));
+ const changes=(scores[1]-scores[0])*100, decimals=Math.abs(changes)>0&&Math.abs(changes)<.05?3:1;
+ el('small').textContent='Best available '+(retest?'round 5 ':'')+'crystalline powder signal retained · '+rows.length+(retest?' designs':' enzymes')+' · 100% means the shortlist contains the measured leader.';
+ Array.from(document.querySelectorAll('.card')).forEach((card,j)=>{
+  card.querySelector('output').textContent=(100*scores[j]).toFixed(1)+'%';
+  card.querySelector('i').style.width=(100*scores[j])+'%';
+ });
+ const diff=Math.abs(changes)<1e-8?'Both screens retain the same share.':(changes>0?'The powder':'The film')+' screen retains '+Math.abs(changes).toFixed(decimals)+' percentage points more.';
+ el('detail').textContent=diff+' These percentages measure selection performance. PET conversion is a different endpoint.';
+ el('tableTitle').textContent=retest?'Earlier measurements and later retest':'Three materials at the same setting';
+ const by=Number(el('sort').value);
+ rows.sort((a,b)=>b[by]-a[by]||a[0].localeCompare(b[0]));
+ const body=el('rows');body.replaceChildren();
+ for(const row of rows){
+  const tr=body.insertRow();const first=tr.insertCell();first.textContent=row[0];first.title='Earlier ID: '+row[5];
+  for(let j=1;j<=2;j++){
+   const ahead=rows.filter(r=>r[j]>row[j]).length, tied=rows.filter(r=>r[j]===row[j]).length;
+   const tag=document.createElement('span');let mark='';
+   if(ahead<k){tag.className=j===1?'film':'powder';mark=ahead+tied<=k?'✓ ':'~ ';}
+   tag.textContent=mark+(j===1&&row[4]?'500+':row[j].toFixed(2));tr.insertCell().append(tag);
+  }
+  const bar=document.createElement('span');bar.className='bar';bar.style.setProperty('--pct',(100*row[3]/top)+'%');
+  bar.textContent=row[3].toFixed(2);tr.insertCell().append(bar);
+ }
+}
+el('repeat').onclick=()=>mode(true);el('forms').onclick=()=>mode(false);
+document.querySelectorAll('select').forEach(node=>node.onchange=render);
+mode(true);
+</script>
+</html>

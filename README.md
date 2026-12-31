@@ -1,44 +1,63 @@
-# Plastic Degradation Project
+# Does a PET film screen pick the right enzyme for powder?
 
-## Project Overview
-This project is dedicated to enhancing the understanding and effectiveness of plastic degradation through the application of advanced artificial intelligence (AI) and machine learning (ML) techniques. The research focuses on integrating biological data with computational models to develop innovative solutions for mitigating the environmental impact of plastics.
+**Water Is Life · Computational study of PET hydrolysis**
 
-## Objective
-The primary objective of this project is to advance the field of plastic degradation by developing and refining machine learning models that can predict and optimize the degradation of various types of plastics. The project seeks to bridge the gap between computational predictions and biological processes, aiming to provide a more comprehensive understanding of how different plastics can be effectively degraded.
+An enzyme can rank highly on one form of polyethylene terephthalate (PET) and lose its lead on another. This project measures the cost of that mismatch using published activity measurements, including a second round of measurements on the same computationally designed proteins.
 
-## Key Components
+[Study report](docs/STUDY.md) · [Screen search](docs/DISCOVERY.md) · [Assay explorer](docs/explorer.html) · [Methods](docs/ANALYSIS.md) · [Source data](data/pet/README.md) · [Results index](results/pet/README.md) · [Reproduce](#quickstart)
 
-### Machine Learning Models
-This project utilizes a range of machine learning algorithms, including:
-- **Bidirectional Long Short-Term Memory (BILSTM)**
-- **Convolutional Neural Networks (CNNs)**
-- **Recurrent Neural Networks (RNNs)**
-- **Random Forest Classifiers**
-- **K-Means Clustering**
+![Film and powder ranks versus a later powder assay, with performance retained when one to three designs advance](docs/figures/01-retest.png)
 
-These models are designed to analyze complex datasets, predict degradation rates, and identify patterns in plastic degradation processes.
+**Among 58 already selected TfCut2 designs**, advancing one design from each earlier round and condition retained **93.4%** of the best observed round-5 powder activity when selection used powder, **81.1%** using film, and **61.5%** in expectation with random selection. These are averages of 24 within-group comparisons across three rounds and eight settings. They describe a retrospective decision for a selected set. They are neither percentage PET conversion nor a yield estimate for a new library.
 
-### Data Integration
-The research incorporates extensive datasets from:
-- **PlasticDB**
-- **PMDB**
+- **What changes with the design?** In nine matched parent–variant pairs, the two materials gave opposite directions of mean change in 14 of 36 comparisons at 50 °C. Only four reversals had nonoverlapping duplicate ranges on both materials. [Pair-level evidence](results/pet/paired_effects.csv)
+- **What happens at 30 °C?** In a separate buffered panel, 611 led on crystalline powder in phosphate at nominal pH 7.5. LCC ICCG led in HEPES at the same nominal pH. Film favored LCC ICCG in both. [Buffer comparisons](results/pet/buffers.csv)
+- **Where did the project start?** Replaying the historical sequence filter accounts for the loss of 10 of 74 unique PET-linked sequences, including the only two labeled Marine. [Source audit](results/pet/omitted.csv) · [Earlier sequence benchmarks](docs/METHODS.md)
 
-These databases provide valuable information on plastic types, degradation rates, and enzymatic activity. By integrating these datasets, the project ensures that the models are trained on comprehensive and relevant data, leading to more accurate and generalizable predictions.
+The core datasets come from [Norton-Baker et al.](https://doi.org/10.1038/s41467-026-78471-3) and [Erickson et al.](https://doi.org/10.1038/s41467-022-35237-x). [Ahituv et al.](https://doi.org/10.1002/pro.70282) already compared rank transfer across PET forms. The focus here is selection under a fixed budget, later measurements, and matched design effects. This is secondary research. No new enzyme was produced or tested. The data do not establish performance in natural water.
 
-### Biological Insights
-A crucial aspect of the project is its focus on connecting computational models with the underlying biological mechanisms of plastic degradation. This includes:
-- Examining the role of various enzymes, microorganisms, and genetic factors that contribute to the breakdown of plastics.
-- Linking biological insights with machine learning predictions to provide a holistic view of degradation processes.
+## How much screening is enough?
 
-## Significance
-The significance of this project lies in its potential to address several critical gaps in current research:
+The [extended analysis](docs/DISCOVERY.md) used 191 earlier designs to choose small screening panels. The search recursively exchanged settings, checked every candidate at each budget, and compared the fixed choices with 58 later retests. The selected three-setting powder screen achieved mean correlation **0.867** with later powder rankings, versus **0.855** for all eight powder settings. The uncertainty range for the difference spans zero. This comparison is exploratory.
 
-- **Broader Plastic Type Analysis**: Many existing studies focus on a limited range of plastics. This project expands the scope by exploring the degradation of multiple plastic types, offering a more comprehensive understanding of how different materials respond to degradation processes.
-  
-- **Practical Implementation**: While many studies highlight theoretical models, this project emphasizes practical implementation by providing detailed guidelines for applying machine learning models to real-world scenarios. This includes insights into model training, evaluation, and deployment.
-  
-- **Market and Economic Considerations**: The project examines the market dynamics and economic feasibility of plastic degradation technologies. By analyzing these factors, the research aims to support the development of scalable and cost-effective solutions for plastic waste management.
-  
-- **Advanced Computational Techniques**: The project makes use of advanced computational libraries and techniques, such as TensorFlow, PyTorch, and Biopython, to enhance the analysis and modeling processes. This focus on cutting-edge tools ensures that the research is aligned with current technological advancements.
+![Screen selection, parent-block sensitivity, and rank simulation error](docs/figures/05-screen-search.png)
 
-By addressing these aspects, the project aims to make significant contributions to the field of plastic degradation. It seeks to provide actionable insights for researchers, practitioners, and policymakers, ultimately supporting efforts to mitigate the environmental impact of plastic waste.
+| Question | Evidence |
+|---|---|
+| Which combinations did the search consider? | [Explore 696 panels and simulated profiles](docs/screens.html) · [Search history](results/discovery/screen_trace.csv) |
+| How much does relatedness affect predictions? | [Parent and identity holdouts](docs/figures/06-relatedness.png) · [Condition scores](results/discovery/design_conditions.csv) |
+| What do sequence and surface properties explain? | [19 feature tests](results/discovery/film_patterns.csv) · [Model and crystal comparisons](results/discovery/structure_agreement.csv) |
+| Are enzyme names or taxon labels more informative? | [Archive chemistry](data/discovery/README.md) · [Blocked analysis](results/discovery/archive_prediction.csv) |
+| Can a historical functional annotation be predicted? | [Separate GO benchmark](results/function/README.md) |
+
+The generative model simulates joint assay ranks for published proteins. It does not create new enzyme sequences. Read the [methods](docs/DISCOVERY_METHODS.md) and [result index](results/discovery/README.md) for uncertainty, data overlap, and limitations.
+
+## Inspect individual decisions
+
+Download and open the HTML files locally. Use [screens.html](docs/screens.html) to compare panel budgets and inspect each simulation against observed ranks. Open [explorer.html](docs/explorer.html) locally in a browser. Switch between the retested designs and the three-material comparison. Select temperature, buffer, and shortlist size to see the top choices and compare the measured target values. No server or installation is needed.
+
+## Quickstart
+
+Run at the root of a checkout with Python 3.13. A standard Python 3.11+ install can omit the version constraint file if its versions are unavailable.
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -c constraints.txt '.[pet]'
+python -m unittest discover -s tests -v
+python scripts/check_release.py
+plastic-pet --check
+plastic-discovery --check
+python scripts/pet_figures.py
+python scripts/discovery_figures.py
+```
+
+After installation the commands above work offline. The two checks rebuild 42 primary tables and 28 exploratory tables in temporary directories and compare them with the references. Use `plastic-pet` and `plastic-discovery` to keep fresh outputs under `runs/`. Figures go to `runs/figures/` in PDF, SVG, and 300 dpi PNG. [Optional feature regeneration](docs/REPRODUCTION.md) covers frozen ESM-2, structural descriptors, and MMseqs2. [Figure notes](docs/FIGURES.md) explain the plots.
+
+## Original computational project
+
+The training snapshot has 16,370 rows and 15,659 unique sequences. Only 122 rows have a polymer name. A nested classifier at the 30% MMseqs2 setting achieved 85.7% balanced accuracy for historical database membership. The random control proteins have unknown activity. This endpoint differs from polymer hydrolysis. See the [grouped benchmark](results/benchmark/homology_benchmark_summary.csv), [family screen](results/README.md), [archival note](archive/README.md), and [data dictionary](data/DATA_DICTIONARY.md).
+
+## Research status
+
+Use the [sources and attribution](data/pet/README.md) and [bibliography](docs/references.bib) when reusing results. Record the commit and [file hashes](checksums.sha256). No project-wide license has been granted. Existing third-party licenses apply to their respective materials. Read the [contribution guide](CONTRIBUTING.md) and [research integrity notes](governance/RESEARCH_INTEGRITY.md) before proposing changes.

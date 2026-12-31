@@ -1,0 +1,11 @@
+record,Enzyme ID,GenbankID,sequence_sha256,Enzyme,Isolation environment,Evidence,Plastic used,row_flag,any_No,mixed_flags,No_polymers,in_training,PET_label,ref_id,doi,D1,role_note
+135,00073,,2f8ce9bc35aef4b1d288cf35c3e8de9e95f39c08641fb01170605aa2efeb6d35,Cutinase,,,,Yes,True,True,PBS|PCL|PES|PHA|PHB|PLA,False,False,R02,10.1007/s00253-014-5672-0,,
+160,00083,,12c59fe9dab495ee536f1c2a5fc28c66e212192096c2351044d4dc139042f5af,PETase,Plastic waste dumping site,SEM;Weight loss,PET film,No,True,True,PET,False,False,R06,10.1126/science.aad6359,,PETase
+161,00084,,f215fc047b4ec5926e15faefd54333a71ec3937e217a71557ab01af31f111933,MHETase,Plastic waste dumping site,SEM;Weight loss,PET film,No,True,False,PET,False,False,R06,10.1126/science.aad6359,,"MHETase, separate intermediate endpoint"
+194,00105,WP_088276085.1,7ea6f7a49131fe3863237e80a72ce331e3dc72af68c4a3171edfbe1bb5a07ce7,Polyester hydrolase,,UPLC,"Amorphous PET film (0.25 mm thickness, Goodfellow Cambridge, Ltd.)",Yes,True,True,PU,False,False,R08,10.3389/fmicb.2020.00114,,
+1501,00118,ADK73612.1,bf158b9eed4482a198a270613671bb0bcc060c765cc5b5037a744c0949f336c1,Cutinase,Culture collection,HPLC,,No,True,False,PCL|PET,False,False,R10,10.1021/acs.est.7b00062,,
+1502,00119,ANP21910.1,80fb44f113a36b5ffee8e1d4ffda3a7ff66bb44ff26ab897e9d99f17350af70c,Lipase,Culture collection,HPLC,,No,True,False,PET,False,False,R10,10.1021/acs.est.7b00062,,
+1522,00134,ADH43200.1,9668d741b9f83f9fe43f19ffd2db7117a1b8e9059ec677cffb1c4b2ebdf60d1d,P-nitrobenzylesterase,,HPLC;FTIR;WCA,Semi-crystalline Hostaphan RNK 75 PET films with a thickness of 75 lm,No,True,False,PET,False,False,R20,10.1002/btpr.610,,
+1622,00173,WP_085690612.1,e9c0d8b1df2150de07fca646d5c110fddcc794e4876c39da993471b9914461d2,Esterase,Soil,HPLC,Post consumer PET,No,True,False,PET,False,False,R28,10.3390/ijms23105612,,
+1671,00183,UUT36764.1,3036609e6d0ee11820c81880c2f0dbe229660377cafdf8ed1aa6a6067f21994b,PETase,Marine,HPLC,PET was in-house synthesized,No,True,False,Ecovio-FT|PBAT|PBSeT|PET,False,False,R31,10.3389/fbioe.2022.930140,,Ple629
+1675,00184,UUT36763.1,8f0841c0d749b46cf7a825887538edb9877109fc2637f65f14df4235cbca7741,PETase,Marine,HPLC,PET was in-house synthesized,No,True,False,Ecovio-FT|PBAT|PBSeT|PET,False,False,R31,10.3389/fbioe.2022.930140,,Ple628

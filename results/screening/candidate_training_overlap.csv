@@ -1,0 +1,9 @@
+family,rows,training_overlap_rows,training_overlap_rate,training_overlap_unique_sequences,unmatched_rows,unmatched_unique_sequences,majority_positive_overlap,majority_positive_unmatched,unanimous_positive_overlap,unanimous_positive_unmatched
+Bacterial_Stress_Regulator,11844,127,0.01072272880783519,127,11717,11717,118,1051,118,719
+Cutinase_Acetylxylan_Esterase,7509,0,0.0,0,7509,7509,0,3653,0,37
+Cutinase_monofunctional,42,0,0.0,0,42,42,0,20,0,0
+Epimerase,37083,68,0.0018337243480840276,68,37015,37015,68,15940,68,1136
+Esterase,10443,455,0.043569855405534805,455,9988,9988,448,9448,427,7679
+Peptidase,14884,0,0.0,0,14884,14884,0,906,0,10
+Plant_Biomass_Hydrol_Est,22619,645,0.028515849507051595,645,21974,21974,628,16028,571,8102
+Polyhydroxyalkanoate_depolymerase,6852,896,0.13076474022183304,896,5956,5956,896,5928,894,5833

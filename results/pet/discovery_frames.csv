@@ -1,0 +1,97 @@
+rnd,subset,temp,ph,assayed_designs,included_designs,sequences,tau_FC
+RND1,all complete,50,5.5,19,11,11,0.5586227432
+RND1,all complete,50,6.5,19,11,11,0.3365809164
+RND1,all complete,50,7.5,19,11,11,0.5504818826
+RND1,all complete,50,8.5,19,11,11,0.7339758434
+RND1,all complete,70,5.5,19,11,11,0.3155764208
+RND1,all complete,70,6.5,19,11,11,0.6487491201
+RND1,all complete,70,7.5,19,11,11,0.7006490497
+RND1,all complete,70,8.5,19,11,11,0.5258849912
+RND1,absent from complete R5,50,5.5,19,9,9,0.4868644956
+RND1,absent from complete R5,50,6.5,19,9,9,0.3191423693
+RND1,absent from complete R5,50,7.5,19,9,9,0.4789207443
+RND1,absent from complete R5,50,8.5,19,9,9,0.7042952123
+RND1,absent from complete R5,70,5.5,19,9,9,0.05063696835
+RND1,absent from complete R5,70,6.5,19,9,9,0.6454972244
+RND1,absent from complete R5,70,7.5,19,9,9,0.6454972244
+RND1,absent from complete R5,70,8.5,19,9,9,0.4714045208
+RND1,retested in complete R5,50,5.5,19,2,2,1
+RND1,retested in complete R5,50,6.5,19,2,2,-1
+RND1,retested in complete R5,50,7.5,19,2,2,1
+RND1,retested in complete R5,50,8.5,19,2,2,1
+RND1,retested in complete R5,70,5.5,19,2,2,1
+RND1,retested in complete R5,70,6.5,19,2,2,1
+RND1,retested in complete R5,70,7.5,19,2,2,1
+RND1,retested in complete R5,70,8.5,19,2,2,1
+RND2,all complete,50,4.5,100,32,32,0.7430730116
+RND2,all complete,50,5.5,100,32,32,0.7054610991
+RND2,all complete,50,6.5,100,32,32,0.7900831809
+RND2,all complete,50,7.5,100,32,32,0.7361035259
+RND2,all complete,70,4.5,100,32,32,0.4623776632
+RND2,all complete,70,5.5,100,32,32,0.4797798237
+RND2,all complete,70,6.5,100,32,32,0.4217138433
+RND2,all complete,70,7.5,100,32,32,0.4116363012
+RND2,absent from complete R5,50,4.5,100,28,28,0.7233393493
+RND2,absent from complete R5,50,5.5,100,28,28,0.6598316833
+RND2,absent from complete R5,50,6.5,100,28,28,0.8036850415
+RND2,absent from complete R5,50,7.5,100,28,28,0.7578040909
+RND2,absent from complete R5,70,4.5,100,28,28,
+RND2,absent from complete R5,70,5.5,100,28,28,
+RND2,absent from complete R5,70,6.5,100,28,28,
+RND2,absent from complete R5,70,7.5,100,28,28,
+RND2,retested in complete R5,50,4.5,100,4,4,0
+RND2,retested in complete R5,50,5.5,100,4,4,0.6666666667
+RND2,retested in complete R5,50,6.5,100,4,4,0.6666666667
+RND2,retested in complete R5,50,7.5,100,4,4,0.3333333333
+RND2,retested in complete R5,70,4.5,100,4,4,0.7071067812
+RND2,retested in complete R5,70,5.5,100,4,4,0.9128709292
+RND2,retested in complete R5,70,6.5,100,4,4,0.9128709292
+RND2,retested in complete R5,70,7.5,100,4,4,0.9128709292
+RND3,all complete,50,4.5,142,104,104,0.5831623336
+RND3,all complete,50,5.5,142,104,104,0.5587740609
+RND3,all complete,50,6.5,142,104,104,0.5878176793
+RND3,all complete,50,7.5,142,104,104,0.5090127976
+RND3,all complete,70,4.5,142,104,104,0.5652997933
+RND3,all complete,70,5.5,142,104,104,0.5560172348
+RND3,all complete,70,6.5,142,104,104,0.6819593762
+RND3,all complete,70,7.5,142,104,104,0.7126432934
+RND3,absent from complete R5,50,4.5,142,74,74,0.5787050918
+RND3,absent from complete R5,50,5.5,142,74,74,0.5446793107
+RND3,absent from complete R5,50,6.5,142,74,74,0.5582948036
+RND3,absent from complete R5,50,7.5,142,74,74,0.4771254672
+RND3,absent from complete R5,70,4.5,142,74,74,0.5375230719
+RND3,absent from complete R5,70,5.5,142,74,74,0.5351946755
+RND3,absent from complete R5,70,6.5,142,74,74,0.6908324566
+RND3,absent from complete R5,70,7.5,142,74,74,0.7216273071
+RND3,retested in complete R5,50,4.5,142,30,30,0.4436781609
+RND3,retested in complete R5,50,5.5,142,30,30,0.5494252874
+RND3,retested in complete R5,50,6.5,142,30,30,0.6628312789
+RND3,retested in complete R5,50,7.5,142,30,30,0.4280785343
+RND3,retested in complete R5,70,4.5,142,30,30,0.3585858632
+RND3,retested in complete R5,70,5.5,142,30,30,0.3747126437
+RND3,retested in complete R5,70,6.5,142,30,30,0.4344827586
+RND3,retested in complete R5,70,7.5,142,30,30,0.5034482759
+RND4,all complete,50,4.5,162,113,113,0.3915243713
+RND4,all complete,50,5.5,162,113,113,0.4301636248
+RND4,all complete,50,6.5,162,113,113,0.4011379801
+RND4,all complete,50,7.5,162,113,113,0.3619408883
+RND4,all complete,70,4.5,162,113,113,0.3125326341
+RND4,all complete,70,5.5,162,113,113,0.2186388435
+RND4,all complete,70,6.5,162,113,113,0.4502568169
+RND4,all complete,70,7.5,162,113,113,0.6093306082
+RND4,absent from complete R5,50,4.5,162,89,89,0.3508368497
+RND4,absent from complete R5,50,5.5,162,89,89,0.3984674459
+RND4,absent from complete R5,50,6.5,162,89,89,0.3894777199
+RND4,absent from complete R5,50,7.5,162,89,89,0.3368663033
+RND4,absent from complete R5,70,4.5,162,89,89,0.2493984578
+RND4,absent from complete R5,70,5.5,162,89,89,0.1479494071
+RND4,absent from complete R5,70,6.5,162,89,89,0.4037798526
+RND4,absent from complete R5,70,7.5,162,89,89,0.6079405337
+RND4,retested in complete R5,50,4.5,162,24,24,0.1376811594
+RND4,retested in complete R5,50,5.5,162,24,24,0.4609807955
+RND4,retested in complete R5,50,6.5,162,24,24,0.3188405797
+RND4,retested in complete R5,50,7.5,162,24,24,0.3333333333
+RND4,retested in complete R5,70,4.5,162,24,24,0.06545454545
+RND4,retested in complete R5,70,5.5,162,24,24,0.3043478261
+RND4,retested in complete R5,70,6.5,162,24,24,0.5362318841
+RND4,retested in complete R5,70,7.5,162,24,24,0.5144927536

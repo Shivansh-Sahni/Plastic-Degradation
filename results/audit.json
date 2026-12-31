@@ -1,0 +1,51 @@
+{
+  "columns": [
+    "Organism",
+    "Sequence",
+    "Plastic",
+    "Sequence Length",
+    "Degradation",
+    "Tax_ID",
+    "Superkingdom",
+    "Kingdom",
+    "Phylum",
+    "Class",
+    "Order",
+    "Family"
+  ],
+  "conflicting_label_groups": 0,
+  "duplicate_columns": [],
+  "duplicate_sequence_groups": 419,
+  "empty_sequences": 0,
+  "label_counts": {
+    "0": 8000,
+    "1": 8370
+  },
+  "length_mismatches": 0,
+  "malformed_rows": 0,
+  "missing_columns": [],
+  "missing_taxonomy_by_label": {
+    "0": 207,
+    "1": 1687
+  },
+  "missing_values": {
+    "Class": 1242,
+    "Degradation": 0,
+    "Family": 1847,
+    "Kingdom": 1183,
+    "Order": 1431,
+    "Organism": 0,
+    "Phylum": 1171,
+    "Plastic": 16248,
+    "Sequence": 0,
+    "Sequence Length": 0,
+    "Superkingdom": 1073,
+    "Tax_ID": 1055
+  },
+  "path": "data/processed/complete_data.csv",
+  "rows": 16370,
+  "rows_in_duplicate_groups": 1130,
+  "sequences_with_invalid_characters": 0,
+  "sha256": "80a2c70e3815e9a6811456805cac49f669fe76004db17e5f9e664b5cdeb587b0",
+  "unique_sequences": 15659
+}

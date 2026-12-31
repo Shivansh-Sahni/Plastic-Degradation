@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="362" viewBox="0 0 960 362" role="img" aria-labelledby="title desc">
+<title id="title">Balanced accuracy by validation group</title>
+<desc id="desc">Sequence alone retains the highest mean balanced accuracy when test families are held out.</desc>
+<rect width="960" height="362" fill="#f5f8fa" rx="14"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142d40">
+<text x="34" y="44" font-weight="bold" font-size="25">How well do the models transfer to unseen families?</text>
+<text x="34" y="75" font-size="17" fill="#455e71">Mean balanced accuracy across three folds</text>
+<circle cx="45" cy="112" r="7" fill="#1662ac"/>
+<text x="62" y="118" font-size="17">Hold out identical sequences</text>
+<path d="M335 103 l9 9 -9 9 -9 -9Z" fill="#ae451b"/>
+<text x="353" y="118" font-size="17">Hold out taxonomic families</text>
+<path d="M260.0 147v158" stroke="#cfdae1"/>
+<text x="260.0" y="334" font-size="16" text-anchor="middle" fill="#455e71">50%</text>
+<path d="M381.0 147v158" stroke="#cfdae1"/>
+<text x="381.0" y="334" font-size="16" text-anchor="middle" fill="#455e71">60%</text>
+<path d="M501.99999999999994 147v158" stroke="#cfdae1"/>
+<text x="501.99999999999994" y="334" font-size="16" text-anchor="middle" fill="#455e71">70%</text>
+<path d="M623.0 147v158" stroke="#cfdae1"/>
+<text x="623.0" y="334" font-size="16" text-anchor="middle" fill="#455e71">80%</text>
+<path d="M744.0 147v158" stroke="#cfdae1"/>
+<text x="744.0" y="334" font-size="16" text-anchor="middle" fill="#455e71">90%</text>
+<path d="M865.0 147v158" stroke="#cfdae1"/>
+<text x="865.0" y="334" font-size="16" text-anchor="middle" fill="#455e71">100%</text>
+<text x="34" y="175" font-size="18" font-weight="bold">Sequence</text>
+<path d="M778.70 169 H810.08" stroke="#8399aa" stroke-width="3"/>
+<path d="M778.70 160 l9 9 -9 9 -9 -9Z" fill="#ae451b"/>
+<circle cx="810.08" cy="169" r="7" fill="#1662ac"/>
+<text x="762.70" y="175" text-anchor="end" font-size="17" font-weight="bold" fill="#983b15">92.9%</text>
+<text x="826.08" y="175" font-size="17" font-weight="bold" fill="#165691">95.5%</text>
+<text x="34" y="231" font-size="18" font-weight="bold">Taxonomy + length</text>
+<path d="M442.57 225 H717.97" stroke="#8399aa" stroke-width="3"/>
+<path d="M442.57 216 l9 9 -9 9 -9 -9Z" fill="#ae451b"/>
+<circle cx="717.97" cy="225" r="7" fill="#1662ac"/>
+<text x="426.57" y="231" text-anchor="end" font-size="17" font-weight="bold" fill="#983b15">65.1%</text>
+<text x="733.97" y="231" font-size="17" font-weight="bold" fill="#165691">87.8%</text>
+<text x="34" y="287" font-size="18" font-weight="bold">All features</text>
+<path d="M460.56 281 H823.14" stroke="#8399aa" stroke-width="3"/>
+<path d="M460.56 272 l9 9 -9 9 -9 -9Z" fill="#ae451b"/>
+<circle cx="823.14" cy="281" r="7" fill="#1662ac"/>
+<text x="444.56" y="287" text-anchor="end" font-size="17" font-weight="bold" fill="#983b15">66.6%</text>
+<text x="839.14" y="287" font-size="17" font-weight="bold" fill="#165691">96.5%</text>
+</g></svg>

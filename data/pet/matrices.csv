@@ -1,0 +1,11 @@
+medium,temp_C,added_fiber_mg,enzyme_ug,TPA_mM,MHET_mM,reported_total_mM,reported_conversion_pct
+buffer,70,10,150,42.45,0,42.45,81.71
+buffer,70,10,300,40.50,0,40.50,77.96
+sludge,55,0,150,0.11,0,0.11,
+sludge,55,0,300,0.12,0,0.12,
+sludge,55,10,150,37.89,4.95,42.83,82.45
+sludge,55,10,300,41.86,0.47,42.34,81.50
+compost,70,0,150,0.52,0,0.52,
+compost,70,0,300,0.69,0,0.69,
+compost,70,10,150,16.42,1.83,18.25,35.13
+compost,70,10,300,36.37,0,36.37,70.01

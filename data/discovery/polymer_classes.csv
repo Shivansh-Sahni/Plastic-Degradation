@@ -1,0 +1,36 @@
+Plastic,backbone,ring_context,scope
+PET,ester,aromatic,terephthalate polyester
+PBAT,ester,aromatic,aliphatic and aromatic comonomers
+PBSeT,ester,aromatic,terephthalate copolyester
+PEF,ester,aromatic,furan ring
+PHA,ester,aliphatic,nominal PHA family only
+PHB,ester,aliphatic,hydroxybutyrate
+PCL,ester,aliphatic,caprolactone
+PLA,ester,aliphatic,lactate
+PBSA,ester,aliphatic,succinate and adipate
+PBS,ester,aliphatic,succinate
+PHBV,ester,aliphatic,hydroxybutyrate and hydroxyvalerate
+PHO,ester,aliphatic,hydroxyoctanoate
+P3HP,ester,aliphatic,hydroxypropionate
+P4HB,ester,aliphatic,hydroxybutyrate
+P3HV,ester,aliphatic,record mentions oligomer
+PHBH,ester,aliphatic,nominal PHA copolymer
+PHBVH,ester,aliphatic,nominal PHA copolymer
+Nylon,amide,unspecified,nylon family
+PU,urethane,unspecified,soft segments can contain other bonds
+LDPE,carbon,aliphatic,polyethylene subtype
+PE,carbon,aliphatic,polyethylene
+PVA,carbon,aliphatic,hydroxyl substituents
+O-PVA,carbon,unspecified,oxidized material
+PS,carbon,pendant_aromatic,pendant phenyl
+NR,carbon,aliphatic,unsaturated rubber
+PEG,ether,aliphatic,includes derivatives
+P(3HB-co-3MP),mixed,unspecified,ester and thioester
+PBS-Blend,unresolved,unspecified,blend
+PBSA-Blend,unresolved,unspecified,blend
+Ecovio-FT,unresolved,unspecified,formulated blend
+PHPV,unresolved,unspecified,abbreviation unclear
+PPL,unresolved,unspecified,abbreviation unclear
+PMCL,unresolved,unspecified,abbreviation unclear
+PES,unresolved,unspecified,inconsistent source descriptions
+PEA,unresolved,unspecified,abbreviation unclear

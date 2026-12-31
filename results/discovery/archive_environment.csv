@@ -1,0 +1,14 @@
+environment,records,sequences,references,taxon_tokens,analytical_rows,extrapolated_rows,missing_environment
+Animal associated,1,1,1,1,0,0,0
+Compost,17,6,5,5,0,8,0
+Culture collection,35,23,16,13,10,8,0
+Dumping site,1,1,1,1,0,0,0
+Hot spring,8,2,2,2,6,0,0
+Landfill,1,1,1,1,0,0,0
+Marine,15,5,4,4,8,1,0
+Plant associated,21,5,3,3,15,3,0
+Plastic waste dumping site,4,3,3,2,1,1,0
+River/Lake,4,2,2,2,4,0,0
+Sewage/Sludge,15,11,7,6,3,1,0
+Soil,30,15,14,10,19,2,0
+missing,261,142,71,47,113,216,261

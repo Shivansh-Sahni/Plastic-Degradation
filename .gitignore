@@ -1,0 +1,30 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+.coverage
+.ipynb_checkpoints/
+build/
+dist/
+runs/
+*.pkl
+*.joblib
+*.keras
+*.h5
+
+# Keep local-only artifacts outside the release.
+.cache/
+*.eml
+*.mbox
+*.sqlite*
+
+# Private recovered exports and optional model files
+Data.csv
+*.safetensors
+*.pt
+*.bundle
