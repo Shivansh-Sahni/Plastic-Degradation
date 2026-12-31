@@ -1,0 +1,10 @@
+stage,rows,distinct_nonempty_sequences
+combined archive,8499,7753
+removed by sequence rule,129,90
+retained label 1,8370,7663
+all PET associations,121,74
+PET rows with sequence,86,74
+PET source rows retained,76,64
+PET source rows lost,10,10
+PET labels in training,70,64
+marine field in sequenced PET rows,2,2

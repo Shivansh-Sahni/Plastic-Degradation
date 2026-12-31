@@ -5,3 +5,6 @@ scipy==1.18.0
 scikit-learn==1.9.0
 joblib==1.5.3
 threadpoolctl==3.6.0
+openpyxl==3.1.5
+biopython==1.89
+matplotlib==3.11.2

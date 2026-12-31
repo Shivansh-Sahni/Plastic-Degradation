@@ -11,7 +11,11 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MPLBACKEND: Agg
     strategy:
       matrix:
         python: ["3.11", "3.13"]
@@ -27,9 +31,9 @@ jobs:
       - name: Install package
         run: |
           if [ "${{ matrix.python }}" = "3.13" ]; then
-            python -m pip install -c constraints.txt '.[ml]'
+            python -m pip install -c constraints.txt '.[pet]'
           else
-            python -m pip install '.[ml]'
+            python -m pip install '.[pet]'
           fi
       - name: Test and verify saved results
         run: |
@@ -38,3 +42,7 @@ jobs:
           diff -u results/audit.json audit.json
           plastic-verify
           python scripts/plot_results.py --check
+          python scripts/check_release.py
+          python scripts/make_explorer.py --check
+          plastic-pet --check
+          python scripts/pet_figures.py

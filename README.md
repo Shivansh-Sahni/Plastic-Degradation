@@ -1,67 +1,43 @@
-# Plastic degradation · protein sequence benchmarks
+# Does a PET film screen pick the right enzyme for powder?
 
-How well can a classifier distinguish proteins listed in PlasticDB or PMBD from randomly sampled bacterial proteins when related sequences stay in the same fold?
+An enzyme can rank highly on one form of polyethylene terephthalate (PET) and lose its lead on another. This project measures the cost of that mismatch using published activity measurements, including a second round of measurements on the same computationally designed proteins.
 
-This repository contains the historical dataset, an audit, reproducible logistic regression baselines, and a sequence benchmark with MMseqs2 clustering. The main finding is that **the choice of holdout changes the result**. Taxonomy helps when identical sequences stay together, but the sequence-only model performs better when entire taxonomic families are held out.
+[Study report](docs/STUDY.md) · [Offline explorer](docs/explorer.html) · [Methods](docs/ANALYSIS.md) · [Source data](data/pet/README.md) · [Results index](results/pet/README.md) · [Reproduce](#quickstart)
 
-[Run the checks](#quickstart) · [Explore the data](data/README.md) · [Read the methods](docs/METHODS.md) · [Inspect all results](results/README.md)
+![Film and powder ranks versus a later powder assay, with performance retained when one to three designs advance](docs/figures/01-retest.png)
 
-![Mean balanced accuracy across three folds. Holding out taxonomic families reduces the combined model from 96.5% to 66.6% and the sequence model from 95.5% to 92.9%.](docs/grouped-validation.svg)
+**Among 58 already selected TfCut2 designs**, advancing one design from each earlier round and condition retained **93.4%** of the best observed round-5 powder activity when selection used powder, **81.1%** using film, and **61.5%** in expectation with random selection. These are averages of 24 within-group comparisons across three rounds and eight settings. They describe a retrospective decision for a selected set. They are neither percentage PET conversion nor a yield estimate for a new library.
 
-[Source table for the figure](results/baselines/grouped_cross_validation_summary.csv) · [Individual folds](results/baselines/grouped_cross_validation.csv)
+- **What changes with the design?** In nine matched parent–variant pairs, the two materials gave opposite directions of mean change in 14 of 36 comparisons at 50 °C. Only four reversals had nonoverlapping duplicate ranges on both materials. [Pair-level evidence](results/pet/paired_effects.csv)
+- **What happens at 30 °C?** In a separate buffered panel, 611 led on crystalline powder in phosphate at nominal pH 7.5. LCC ICCG led in HEPES at the same nominal pH. Film favored LCC ICCG in both. [Buffer comparisons](results/pet/buffers.csv)
+- **Where did the project start?** Replaying the historical sequence filter accounts for the loss of 10 of 74 unique PET-linked sequences, including the only two labeled Marine. [Source audit](results/pet/omitted.csv) · [Earlier sequence benchmarks](docs/METHODS.md)
 
-## Sequence benchmark
+The core datasets come from [Norton-Baker et al.](https://doi.org/10.1038/s41467-026-78471-3) and [Erickson et al.](https://doi.org/10.1038/s41467-022-35237-x). [Ahituv et al.](https://doi.org/10.1002/pro.70282) already compared rank transfer across PET forms. The focus here is selection under a fixed budget, later measurements, and matched design effects. This is secondary research. No new enzyme was produced or tested. The data do not establish performance in natural water.
 
-We collapsed 16,370 rows to 15,659 distinct sequences, then kept each MMseqs2 cluster in one outer fold. A separate inner split selected the model settings and classification threshold. The table pools held-out predictions from all three outer folds.
+## Inspect individual decisions
 
-| Minimum identity for clustering | Clusters | Balanced accuracy | AUROC | Average precision | MCC |
-|---|---:|---:|---:|---:|---:|
-| 50% | 8,656 | 91.2% | 0.964 | 0.972 | 0.830 |
-| 30% | 6,748 | 85.7% | 0.937 | 0.943 | 0.715 |
-
-[Summary and intervals](results/benchmark/homology_benchmark_summary.csv) · [Fold settings](results/benchmark/homology_benchmark_folds.csv) · [Predictions](results/benchmark/homology_benchmark_predictions.csv) · [Cluster assignments](results/benchmark/homology_cluster_assignments.csv)
-
-> **What the scores mean**
-> The classifier separates historical database labels. The 8,000 random NCBI controls may include degraders. Only 122 rows name a plastic. These results cannot establish substrate specificity, degradation rate, or activity in a new protein. Independent biological validation remains open.
+Open [explorer.html](docs/explorer.html) locally in a browser. Switch between the retested designs and the three-material comparison. Select temperature, buffer, and shortlist size to see the top choices and compare the measured target values. No server or installation is needed.
 
 ## Quickstart
 
-From the repository root, run the data audit with Python 3.11 or newer. It uses only the standard library.
+Run at the root of a checkout with Python 3.13. A standard Python 3.11+ install can omit the version constraint file if its versions are unavailable.
 
 ```sh
-PYTHONPATH=src python3 -m plastic_degradation data/processed/complete_data.csv
-```
-
-For the package, tests and saved-result checks, use Python 3.13. The verifier checks the input hash, sequence coverage, labels, folds, thresholds and point estimates. It runs without MMseqs2 or model training.
-
-```sh
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -c constraints.txt '.[ml]'
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -c constraints.txt '.[pet]'
 python -m unittest discover -s tests -v
-plastic-verify
+python scripts/check_release.py
+plastic-pet --check
+python scripts/pet_figures.py
 ```
 
-## Reproduce the experiments
+After installation the commands above work offline. The check builds all 42 PET result tables in a temporary directory and compares them with the references. Use `plastic-pet` to keep a fresh set in `runs/pet/`. Figures go to `runs/figures/` in PDF, SVG, and 300 dpi PNG. [Optional feature regeneration](docs/REPRODUCTION.md) covers frozen ESM-2, structural descriptors, and MMseqs2. [Figure notes](docs/FIGURES.md) explain the plots.
 
-```sh
-plastic-baselines
-mmseqs version
-plastic-benchmark --data data/processed/complete_data.csv --output-dir runs/benchmark
-plastic-verify --results runs/benchmark
-```
+## Original computational project
 
-Only the clustering run needs the separate `mmseqs` executable. Outputs go to `runs/` so a fresh run leaves the reference tables intact. See [methods and environment](docs/METHODS.md) for versions, split definitions and uncertainty estimates.
+The training snapshot has 16,370 rows and 15,659 unique sequences. Only 122 rows have a polymer name. A nested classifier at the 30% MMseqs2 setting achieved 85.7% balanced accuracy for historical database membership. The random control proteins have unknown activity. This endpoint differs from polymer hydrolysis. See the [grouped benchmark](results/benchmark/homology_benchmark_summary.csv), [family screen](results/README.md), [archival note](archive/README.md), and [data dictionary](data/DATA_DICTIONARY.md).
 
-## Project guide
+## Research status
 
-| Location | What you can inspect |
-|---|---|
-| [Data and provenance](data/README.md) | Original exports, training snapshot, source limitations and label definitions |
-| [Python package](src/plastic_degradation/) | Audit, baseline comparisons, clustered evaluation, verification and screening summaries |
-| [Results](results/README.md) | Reference outputs and historical model agreement across eight protein families |
-| [Research integrity](governance/RESEARCH_INTEGRITY.md) | Evidence needed before interpreting a candidate as a confirmed degrader |
-| [Archive](archive/README.md) | Original exploratory scripts and reference collection |
-| [Contributing](CONTRIBUTING.md) | Development setup and checks for changes |
-
-The project has no declared software license. Source databases and third-party papers retain their respective terms. When referencing these results, identify the Git commit, dataset checksum and evaluation split.
+Use the [sources and attribution](data/pet/README.md) and [bibliography](docs/references.bib) when reusing results. Record the commit and [file hashes](checksums.sha256). No project-wide license has been granted. Existing third-party licenses apply to their respective materials. Read the [contribution guide](CONTRIBUTING.md) and [research integrity notes](governance/RESEARCH_INTEGRITY.md) before proposing changes.

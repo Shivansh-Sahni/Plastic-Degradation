@@ -1,5 +1,7 @@
 # Dataset and source history
 
+For the measured PET study, start with the [publisher data and evidence register](pet/README.md). The notes below cover the historical classifier.
+
 The [training snapshot](processed/complete_data.csv) is the starting point for both evaluation pipelines. The [audit report](../results/audit.json) records its SHA-256 digest and missing fields. The [data dictionary](DATA_DICTIONARY.md) describes all 12 columns.
 
 | Historical label | Source | Rows | Distinct sequences | Missing ≥1 taxonomy rank¹ | Plastic recorded |

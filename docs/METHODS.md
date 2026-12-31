@@ -39,7 +39,7 @@ Percentile intervals resample held-out rows with seed 42. Single holdouts use 25
 
 ## Running locally
 
-Follow the [quickstart](../README.md#quickstart). The benchmark used MMseqs2 version `18-8cc5c` on the system path. The saved [metadata](../results/benchmark/homology_benchmark_metadata.json) replaces ephemeral working directories with `<work>`. The reference run used pandas 3.0.4. The [tested install](../constraints.txt) uses 3.0.6 for baseline regeneration and result verification. A different clustering build or numerical library may change assignments or scores.
+Follow the [quickstart](../README.md#quickstart). The benchmark used MMseqs2 version `18-8cc5c` on the system path. The saved [metadata](../results/benchmark/homology_benchmark_metadata.json) replaces ephemeral working directories with `<work>`. The [tested install](../constraints.txt) uses pandas 3.0.6. The full rerun matched the previous 3.0.4 benchmark CSVs byte for byte. A different clustering build or numerical library may change assignments or scores.
 
 ```sh
 plastic-baselines --output-dir runs/baselines

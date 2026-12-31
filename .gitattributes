@@ -4,3 +4,7 @@ data/raw/** -text
 archive/** -text
 results/**/*.csv text eol=lf
 *.py text eol=lf
+
+*.xlsx binary
+*.pdf binary
+*.png binary

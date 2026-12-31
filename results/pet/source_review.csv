@@ -1,0 +1,35 @@
+ref_id,doi,also_cited,review_depth,triage,rows,sequences,lost_rows
+R01,10.1021/ma200949p,,metadata,Same paper as R19. Collapse duplicate bibliographic evidence.,3,3,0
+R02,10.1007/s00253-014-5672-0,,targeted literature check,Structure and thermal profile. Check which assays used intact PET.,1,1,1
+R03,10.1007/s00253-014-5860-y,,metadata,Separate calcium effects and material conditions.,1,1,0
+R04,10.1016/j.bbagen.2015.08.009,,metadata,Surface modification is distinct from bulk mass loss.,1,1,0
+R05,10.1007/s00253-014-6272-8,,metadata,Structure study. Check substrate before coding turnover.,1,1,0
+R06,10.1126/science.aad6359,10.1016/j.bbrc.2018.11.148|10.1016/j.bbrc.2018.11.087,targeted literature check,Three publications in one field. Separate PETase and MHETase.,2,2,2
+R07,10.1128/aem.02773-17,,metadata,Separate mined homologs from proteins tested on PET.,9,8,0
+R08,10.3389/fmicb.2020.00114,,targeted literature check,"Marine PE-H. Film versus bottle at 30 C, distinguish WT and Y250S.",1,1,1
+R09,10.1128/spectrum.00976-21,,metadata,Check purified protein versus secreted material.,1,1,0
+R10,10.1021/acs.est.7b00062,,targeted literature check,Ionic polyesters. Do not assume intact PET equivalence.,2,2,2
+R11,10.1021/ma9005318,,metadata,Check crystallinity across films and temperature across enzymes.,3,3,0
+R12,10.1016/j.procbio.2016.07.023,,metadata,Check enzyme combinations and soluble intermediate turnover.,1,1,0
+R13,10.1016/j.enzmictec.2020.109715,,metadata,"Check host, tag and construct.",1,1,0
+R14,10.1007/s00449-006-0069-9,,metadata,Shared identifiers with R15 and R16. Review construct identity.,2,2,0
+R15,10.1002/marc.200500410,,metadata,Shared identifiers with R14 and R16. Check polymer state.,2,2,0
+R16,10.1021/bm049582t,,metadata,Shared identifiers with R14 and R15. Avoid repeat counting.,2,2,0
+R17,10.1074/jbc.m800848200,,metadata,Check reaction substrate and duplicated IDs.,2,2,0
+R18,10.1007/s12010-013-0219-x,,metadata,Expression optimization alone cannot establish degradation.,2,2,0
+R19,10.1021/ma200949p,,metadata,Same paper as R01. Distinct database rows.,2,2,0
+R20,10.1002/btpr.610,,targeted literature check,Keep model ester and textile endpoints separate.,1,1,1
+R21,10.1186/s13568-014-0044-9,,metadata,Check PET against other synthetic polyesters.,1,1,0
+R22,,,unresolved,Unpublished reference. No verifiable assay linked.,1,1,0
+R23,10.1002/cssc.202101062,,metadata,Separate clearing zones from quantitative PET hydrolysis.,7,7,0
+R24,10.3389/fmicb.2021.803896,,metadata,Separate model substrates from intact PET.,2,2,0
+R25,10.1128/aem.06725-11,,metadata,Check compost origin and assay temperature independently.,1,1,0
+R26,10.1128/aem.01842-21,,metadata,Same paper as R33. Antarctic provenance alone is insufficient.,1,1,0
+R27,10.1016/j.jhazmat.2022.128900,,metadata,Check same protein as R26. Different paper.,1,1,0
+R28,10.3390/ijms23105612,,targeted literature check,Consortium and gene predictions. Require purified-protein attribution.,1,1,1
+R29,10.1002/anie.202203061,,metadata,Check sequence versus chemically modified construct.,1,1,0
+R30,10.1016/j.jhazmat.2021.126075,,metadata,Structural comparison. Require quantitative assay verification.,1,1,0
+R31,10.3389/fbioe.2022.930140,,article and GenBank,Matched published PET nanoparticles only. No numeric paired film row.,2,2,2
+R32,10.1038/s41467-022-35237-x,,article and source tables,Use source D1-D7 independently of inclusion in PlasticDB.,24,24,0
+R33,10.1128/aem.01842-21,,metadata,Same paper as R26. Check which proteins were directly tested.,2,2,0
+R34,10.3389/fbioe.2022.865787,,metadata,Deep-sea origin in paper. Do not impute missing database metadata.,1,1,0

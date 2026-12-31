@@ -1,0 +1,3 @@
+enzyme_id,accession,coding_record,protein,temperature_C,pH,hours,material,endpoint,mean_uM,reported_plus_minus,doi
+00183,UUT36764.1,OK558825.1,Ple629,30,7.4,72,PET nanoparticles,MHET,785.9,27.8,10.3389/fbioe.2022.930140
+00184,UUT36763.1,OK558824.1,Ple628,30,7.4,72,PET nanoparticles,MHET,52.9,1.1,10.3389/fbioe.2022.930140

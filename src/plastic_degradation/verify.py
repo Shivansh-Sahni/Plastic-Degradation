@@ -43,7 +43,10 @@ def verify(data: Path, directory: Path) -> None:
     truth = frame.set_index(frame.Sequence.map(sequence_hash)).Degradation
 
     def read(name):
-        return pd.read_csv(directory / f"homology_{name}.csv", float_precision="round_trip")
+        # Keep close class-boundary calls exact across pandas parser versions.
+        precise = {"benchmark_predictions": "probability", "benchmark_folds": "selected_threshold"}
+        convert = {precise[name]: float} if name in precise else None
+        return pd.read_csv(directory / f"homology_{name}.csv", converters=convert)
 
     assignments = read("cluster_assignments").set_index("sequence_sha256")
     if (

@@ -1,5 +1,7 @@
 # Reference results
 
+The [PET study index](pet/README.md) covers the matched assays, repeated designs, and biological diagnostics. This page describes the original model benchmarks and screening.
+
 The [data audit](audit.json) gives the input hash, class counts, duplicate groups and missing fields. The [methods](../docs/METHODS.md) explain the units of analysis.
 
 ## Classifier evaluation

@@ -16,3 +16,9 @@ runs/
 *.joblib
 *.keras
 *.h5
+
+# Keep local-only artifacts outside the release.
+.cache/
+*.eml
+*.mbox
+*.sqlite*
