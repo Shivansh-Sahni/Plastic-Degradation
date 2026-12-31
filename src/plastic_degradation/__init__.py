@@ -1,4 +1,4 @@
-"""Utilities for the plastic-degradation research workspace."""
+"""Protein classification, PET assay analysis, and computational enzyme design."""
 
 from .audit import AuditResult, audit_complete_data
 

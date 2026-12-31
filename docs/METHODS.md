@@ -1,5 +1,7 @@
 # How the benchmarks work
 
+[Benchmark tables](CLASSIFICATION.md) · [Dataset history](../data/README.md) · [Project overview](../README.md)
+
 Both analyses start from [complete_data.csv](../data/processed/complete_data.csv). Label 1 indicates a database-derived positive and label 0 a sampled control. The analyses estimate how well models distinguish these sources under different splits. Similar sequences, annotation availability and sampling bias can all contribute to that separation.
 
 ## Historical baselines
@@ -17,7 +19,7 @@ The baseline experiments retain all 16,370 rows. Logistic regression uses the li
 
 The single holdouts use 20% of rows for the stratified random split and 20% of groups for each sequence, organism or family split. The latter can yield very different test sizes. Missing family labels form a single group. A separate random-split control shuffles only training labels and evaluates on the true test labels.
 
-The README chart uses **three-fold stratified grouped cross-validation**, separately grouped by exact sequence and taxonomic family. Each point is an unweighted mean of fold scores. Holding out a taxonomic family does not guarantee sequence separation. Family composition, missing annotations and fold prevalence can shift together. The combined model's family-held-out balanced accuracy varied substantially across folds (SD 14.1 percentage points).
+The [grouped comparison](grouped-validation.svg) uses **three-fold stratified grouped cross-validation**, separately grouped by exact sequence and taxonomic family. Each point is an unweighted mean of fold scores. Holding out a taxonomic family does not guarantee sequence separation. Family composition, missing annotations and fold prevalence can shift together. The combined model's family-held-out balanced accuracy varied substantially across folds (SD 14.1 percentage points).
 
 ## Clustered sequence benchmark
 

@@ -5,9 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "plastic-degradation-research"
 version = "0.5.0"
-description = "Assess transfer of PET hydrolase rankings across substrates and measurement rounds"
+description = "Protein classification, molecular-function benchmarking, PET hydrolysis analysis, and computational enzyme design"
 readme = "README.md"
 requires-python = ">=3.11"
+
+[project.urls]
+Repository = "https://github.com/Shivansh-Sahni/Plastic-Degradation"
+Documentation = "https://github.com/Shivansh-Sahni/Plastic-Degradation/blob/main/docs/REPRODUCTION.md"
 
 [project.optional-dependencies]
 ml = ["numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "scikit-learn>=1.4"]
