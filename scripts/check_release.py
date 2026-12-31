@@ -97,6 +97,38 @@ def verify_claims():
     np.testing.assert_allclose(models.r2, [0.5807455124, -0.2596853163], atol=1e-7)
     tests = pd.read_csv(path / "film_patterns.csv")
     np.testing.assert_allclose(tests.family_p.min(), 0.2665)
+    path = Path("results/frontier")
+    ceiling = (
+        pd.read_csv(path / "rank_ceiling.csv")
+        .query('context=="none" and view=="mean"')
+        .set_index("panel")
+    )
+    assert tuple(ceiling.loc["TfCut2", ["votes", "achievable", "unavoidable", "cycle_cost"]]) == (
+        51581,
+        38963,
+        12618,
+        170,
+    )
+    assert tuple(ceiling.loc["Erickson", ["votes", "achievable", "unavoidable"]]) == (
+        12524,
+        10619,
+        1905,
+    )
+    stable = (
+        pd.read_csv(path / "consistent_subsets.csv")
+        .query('panel=="TfCut2" and view=="mean"')
+        .iloc[0]
+    )
+    assert (stable.max_proteins, stable.conflicting_pairs, stable.silent_pairs) == (4, 2732, 0)
+    cards = pd.read_csv(path / "corners.csv")
+    assert cards.evidence.eq("unmeasured_proposal").sum() == 18
+    reads = (
+        pd.read_csv(path / "read_cost.csv").query('source=="designed_50" and view=="mean"').iloc[0]
+    )
+    assert (reads.opposed_endpoints, reads.relative_gap, reads.full) == (160, 92, 122)
+    origins = pd.read_csv("data/frontier/comparators.csv")
+    bib = Path("docs/references.bib").read_text().lower()
+    assert len(origins) == 48 and all(d.lower() in bib for d in origins.doi)
     print("Headline values verified")
 
 

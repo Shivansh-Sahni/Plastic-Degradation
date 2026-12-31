@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "plastic-degradation-research"
-version = "0.4.0"
+version = "0.5.0"
 description = "Assess transfer of PET hydrolase rankings across substrates and measurement rounds"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -16,6 +16,7 @@ pet = ["numpy>=1.26", "pandas>=2.2", "scipy>=1.11", "scikit-learn>=1.4", "openpy
 structures = ["biopython>=1.84"]
 
 [project.scripts]
+plastic-frontier = "plastic_degradation.frontier.__main__:main"
 plastic-discovery = "plastic_degradation.discovery.__main__:main"
 plastic-tags = "plastic_degradation.discovery.function:main"
 plastic-pet = "plastic_degradation.pet.__main__:main"

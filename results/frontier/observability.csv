@@ -1,0 +1,17 @@
+mask,extra_readouts,rank,CC_film,CC_powder,CC_material_difference,IG_film,IG_powder,IG_material_difference,interaction_film,interaction_powder,interaction_material_difference
+M0000,0,4,False,False,False,False,False,False,False,False,False
+M0001,1,5,False,False,False,False,True,False,False,False,False
+M0010,1,5,False,True,False,False,False,False,False,False,False
+M0011,2,6,False,True,False,False,True,False,False,True,False
+M0100,1,5,False,False,False,True,False,False,False,False,False
+M0101,2,6,False,False,False,True,True,True,False,False,False
+M0110,2,6,False,True,False,True,False,False,False,False,False
+M0111,3,7,False,True,False,True,True,True,False,True,False
+M1000,1,5,True,False,False,False,False,False,False,False,False
+M1001,2,6,True,False,False,False,True,False,False,False,False
+M1010,2,6,True,True,True,False,False,False,False,False,False
+M1011,3,7,True,True,True,False,True,False,False,True,False
+M1100,2,6,True,False,False,True,False,False,True,False,False
+M1101,3,7,True,False,False,True,True,True,True,False,False
+M1110,3,7,True,True,True,True,False,False,True,False,False
+M1111,4,8,True,True,True,True,True,True,True,True,True

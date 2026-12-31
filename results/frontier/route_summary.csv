@@ -1,0 +1,9 @@
+scope,view,temp,routes,opposed_endpoints,F_only,C_only,either_single,both_materials,direct_edge,missed_by_singles,unresolved_with_both
+control,envelope,50,128,8,0,0,0,0,0,0,8
+control,envelope,70,128,0,0,0,0,0,0,0,0
+control,mean,50,128,28,0,6,6,6,6,0,22
+control,mean,70,128,0,0,0,0,0,0,0,0
+designed,envelope,50,448,68,22,7,27,34,32,7,34
+designed,envelope,70,448,2,0,0,0,0,0,0,2
+designed,mean,50,448,160,74,57,104,122,122,18,38
+designed,mean,70,448,12,0,0,0,0,0,0,12

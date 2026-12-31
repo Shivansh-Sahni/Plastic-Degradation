@@ -1,0 +1,8 @@
+collection,records,distinct,queries,exact,containing,least_edits,greatest_nearest_edits
+Erickson,93,91,18,0,0,43,46
+HyDB_v1p9,8713,6245,18,0,0,33,35
+Norton_Baker,886,765,18,0,0,2,2
+PANDA_resolved,231,94,18,0,0,34,36
+PlasticDB,413,208,18,0,0,35,36
+UniProt_2026_04,13147,12819,18,0,0,35,39
+historical,16370,15659,18,0,0,35,36

@@ -1,0 +1,9 @@
+scope,distinct_ids,doi,abstract_epmc,enzyme,design,scaffold,film_and_powder,effect,missing,material
+union,2744,2557,2062,977,1027,135,22,3,1,644
+epmc,2065,1982,2062,693,903,132,22,3,1,631
+openalex,1228,1124,548,827,506,76,10,2,0,185
+both,549,549,548,543,382,73,10,2,0,172
+epmc_only,1516,1433,1514,150,521,59,12,1,1,459
+openalex_only,679,575,0,284,124,3,0,0,0,13
+core_added,0,0,0,0,0,0,0,0,0,0
+core_lost,0,0,0,0,0,0,0,0,0,0

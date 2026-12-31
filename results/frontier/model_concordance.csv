@@ -1,0 +1,7 @@
+subset,items,quantity,between_size_spearman
+measured,81,mean_log_p,0.808604336
+measured,81,four_site_mean,0.5335140018
+measured,81,other_site_mean,0.7753161698
+unmeasured,18,mean_log_p,0.7440660475
+unmeasured,18,four_site_mean,0.8596491228
+unmeasured,18,other_site_mean,0.7894736842

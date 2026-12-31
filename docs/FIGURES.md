@@ -37,3 +37,15 @@ These figures are new visualizations of CC BY 4.0 source data. They change the g
 [Figure 6](figures/06-relatedness.png) compares held-out R² in two tasks. A averages eight setting-specific scores for 81 designs. The additional identity filter also changes training sample size. B pools predictions over 50 numbered constructs with matching structures across seven held-out groups. Its target is the number of film conditions reporting nonzero products. See [design scores](../results/discovery/design_summary.csv), [size controls](../results/discovery/design_size_control.csv), and [breadth](../results/discovery/film_breadth.csv).
 
 Use `python scripts/discovery_figures.py` to render Figures 5 and 6. The [extended methods](DISCOVERY_METHODS.md) and [source register](../data/pet/README.md) apply.
+
+## 7. How much can any one order explain?
+
+[PNG](figures/07-rank-ceilings.png) · [PDF](figures/07-rank-ceilings.pdf) · [SVG](figures/07-rank-ceilings.svg)
+
+Panels A and B show the mathematical maximum over strict rankings when different context factors are visible. The horizontal axis starts at 70%. Ties and ambiguous capped values abstain. C allocates the conflicts resolved by allowing each context factor to modify the order. D tests predictions of held-out wells in round 5, averaging the two reciprocal checks. Full context can always reproduce strict in-sample orders. It does not perfectly predict new readings. See the [earlier-round counterexample](FRONTIER.md).
+
+## 8. Paired effects with missing states
+
+[PNG](figures/08-missing-intermediates.png) · [PDF](figures/08-missing-intermediates.pdf) · [SVG](figures/08-missing-intermediates.svg)
+
+The solid circles in A and B are the measured mean endpoints for PF02. The hollow diamonds are algebraic completions only. Both examples have zero additive interaction in the reported UV readout units. In C and D a different, complete set of background and joint-block comparisons allows a masking exercise. Counts of overlapping paths cannot be treated as counts of independent proteins. [Methods](RANK_METHODS.md) · [Source attribution](../data/pet/README.md)
