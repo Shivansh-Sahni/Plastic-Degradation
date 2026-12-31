@@ -2,6 +2,19 @@
 
 The defaults preserve source data and write under `runs/`. Run commands at the repository root after [installation](../README.md#quickstart). To minimize numerical differences, use one BLAS thread and keep the [pinned environment](../constraints.txt). The primary rerun used Python 3.13.7. Python 3.12.4 also passed the full table comparison using a separate install.
 
+## Classification and source records
+
+The [data guide](../data/README.md) documents acquisition and the historical exclusion rule. From a checkout with the `pet` extra installed, run the following checks before the PET analysis.
+
+```sh
+plastic-audit data/processed/complete_data.csv
+plastic-verify
+python scripts/plot_results.py --check
+python scripts/research_tables.py
+```
+
+The first command audits the archived CSV. The second checks stored predictions and cluster assignments. The last two check the classification chart and seven published Markdown tables. [Refitting instructions](METHODS.md) cover both holdout and nested models. MMseqs2 is needed only for reclustering. The [family screen](../results/README.md#historical-family-screening) and [protein-function benchmark](../results/function/README.md) explain how access to the original exports affects reproduction.
+
 ## Offline study and render
 
 ```sh
@@ -17,6 +30,7 @@ plastic-frontier --check
 plastic-pet
 python scripts/pet_figures.py --results runs/pet --out runs/figures
 plastic-discovery
+plastic-frontier
 python scripts/discovery_figures.py --out runs/figures
 python scripts/frontier_figures.py --out runs/figures
 ```

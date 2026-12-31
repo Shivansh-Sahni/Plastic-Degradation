@@ -1,6 +1,20 @@
 # Reference results
 
-The [PET study index](pet/README.md) covers the matched assays, repeated designs, and biological diagnostics. This page describes the original model benchmarks and screening.
+[Project overview](../README.md) · [Data provenance](../data/README.md) · [Verification](../docs/REPRODUCTION.md)
+
+## Analysis inventory
+
+| Stage | Evidence and outputs | How to reproduce or verify |
+| --- | --- | --- |
+| Data curation | [Audit](audit.json), [sequence exclusions](pet/flow.csv), and [PET records](pet/pet_ledger.csv) | `plastic-audit` and `plastic-pet --check` |
+| Classification | [Feature comparisons, nested validation, and candidate votes](../docs/CLASSIFICATION.md) | `plastic-baselines` to refit holdouts and `plastic-verify` for saved clustered predictions |
+| Archived screening | [Eight overlapping family inputs](screening/candidate_family_membership.csv) | `plastic-screen-summary` with external exports |
+| Protein function | [Five molecular-function terms](function/README.md) | `plastic-tags` with external annotations |
+| Measured PET assays | [42 tables covering retests, paired contrasts, materials, and time courses](pet/README.md) | `plastic-pet --check` |
+| Screen selection and predictors | [28 tables covering subset search, uncertainty, chemical features, and transfer](discovery/README.md) | `plastic-discovery --check` |
+| Rankings and design | [31 tables, order checks, and sequence proposals](frontier/README.md) | `plastic-frontier --check` |
+
+The three PET commands use overlapping study records. The 101 result tables are different analyses of those records. Keep the original assay denominators when citing a finding. The 696 small screening panels and 696 verified ordering problems also count different objects.
 
 The [data audit](audit.json) gives the input hash, class counts, duplicate groups and missing fields. The [methods](../docs/METHODS.md) explain the units of analysis.
 

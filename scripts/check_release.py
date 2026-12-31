@@ -8,6 +8,7 @@ from urllib.parse import unquote
 
 import numpy as np
 import pandas as pd
+from research_tables import verify as verify_research_tables
 
 MANIFEST = Path("checksums.sha256")
 
@@ -142,4 +143,5 @@ if __name__ == "__main__":
     args = ap.parse_args()
     verify_bytes(args.refresh_manifest)
     verify_claims()
+    verify_research_tables()
     verify_links()

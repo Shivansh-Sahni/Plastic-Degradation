@@ -2,6 +2,14 @@
 
 The [figure directory](figures/) contains vector PDF, editable SVG, and 300 dpi PNG for each figure. The source table links below point to numerical values. Keep the source citations with the figures.
 
+[Project overview](../README.md) · [Offline readers](READERS.md) · [Reproduction](REPRODUCTION.md)
+
+## Classification benchmark
+
+![Balanced accuracy across grouped classification tests](grouped-validation.svg)
+
+The [grouped classifier estimates](../results/baselines/grouped_cross_validation_summary.csv) use three folds. This comparison concerns database membership. The eight numbered figures below concern measured PET assays and their interpretation.
+
 ## Figure 1. Material matching in a later assay round
 
 ![Rank transfer and selection](figures/01-retest.png)
