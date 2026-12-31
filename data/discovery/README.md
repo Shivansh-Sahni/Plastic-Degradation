@@ -1,0 +1,19 @@
+# Material classification and archive assumptions
+
+[Material key](polymer_classes.csv) · [Original export](../raw/plasticdb/degraders_list.tsv) · [Analysis](../../src/plastic_degradation/discovery/archive.py) · [Results](../../results/discovery/README.md)
+
+The curated key covers all 35 Plastic values in the 413 sequence-bearing [PlasticDB](https://doi.org/10.1093/database/baac008) rows. It classifies **nominal materials** using the label and the archived Plastic used field. It supplies a working chemical category, not a verified repeat structure or the precise bond attacked. Oligomers and intact polymers can share a label. Blends and inconsistent abbreviations remain unresolved. Ring context refers to aromatic-containing polyester chains in the ester comparison. The nominal PHA family is heterogeneous, so a separate check removes the generic PHA label. Polyurethane can have additional ester or ether segments. A pendant phenyl group in PS leaves the carbon backbone classification unchanged. See [polymer classes and limitations](https://doi.org/10.1002/cssc.202002044) and [evidence for enzymatic recycling](https://pmc.ncbi.nlm.nih.gov/articles/PMC11955835/).
+
+## Interpretation of the columns
+
+- Source line uses the parsed TSV row number plus the header. SHA-256 identifies each unmodified sequence or Ref string. Multiple publications can share a field and a single paper can have different strings. No citation normalization is assumed.
+- Analytical keyword means an exact semicolon-delimited HPLC, GPC, GC, MS, LC-MS, NMR, or GC-MS token, case-insensitive. This is a sensitivity filter. It does not verify product identity, enzyme purification, polymer mass balance, or mineralization.
+- The source extrapolation flag is preserved. The restricted stratum requires literal No. The archive contains positive links with heterogeneous evidence and no matched activity negatives.
+- Generic names combine reported cutinases, lipases, esterases, hydrolases, proteases, and redox enzymes under a short explicit dictionary. Polymer-named families such as PETase are excluded from the comparison to avoid encoding the outcome in the name. These bins are labels, with no independent domain assignments.
+- The first organism token is a rough taxonomic proxy. Exclude Uncultured and three identified higher-rank tokens for matched analyses. Use only Marine or River/Lake as aquatic and Soil or Compost as terrestrial. Count only canonical sequences with a unique broad source and taxon among those rows. Keep sludge, hot springs, culture collections, and unknowns separate. No habitat is inferred from taxonomy.
+
+## Comparisons
+
+For descriptive contingency tables, restrict to the indicated source stratum, canonical sequences, and unambiguous chemistry within the stratum. Count each sequence once. The cutinase comparison also requires one generic name bin. Zero cells can give infinite sample odds ratios. Two-sided Fisher values ignore relatedness, multiple comparisons, and source clustering and should not be interpreted as evidence of mechanism.
+
+For the matched prediction task, use only sequences with unambiguous ester category, generic name bin, and taxon token. Connect all Ref strings and sequence hashes in the archive as a bipartite graph. Hold out entire connected components, including indirect links via records outside the matched set. Predict the recorded aromatic-containing class with the fraction among training neighbors sharing the indicated category, adding two pseudo-observations at the training proportion. Unseen bins receive that proportion. Compare mean squared probability error per sequence and per block. Reweight 27 held-out block errors jointly with 999 independent unit exponential draws per block for paired differences from the taxon baseline. The reference proportions describe **recording patterns**, with no unreported label treated as a biochemical failure.

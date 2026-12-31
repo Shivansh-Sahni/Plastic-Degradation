@@ -1,0 +1,9 @@
+scope,indicator,aromatic_yes,aromatic_no,aliphatic_yes,aliphatic_no,unadjusted_odds_ratio,descriptive_fisher_p
+all,motif,58,7,48,18,3.107142857,0.02498431746
+all,cutinase_name,10,20,5,19,1.9,0.3704100429
+analytical_keyword,motif,52,7,11,11,7.428571429,0.0005965252504
+analytical_keyword,cutinase_name,8,15,0,5,inf,0.2808302808
+flag_no,motif,6,0,30,9,inf,0.3230856495
+flag_no,cutinase_name,0,4,3,9,0,0.5285714286
+without_generic_PHA,motif,58,7,46,18,3.242236025,0.01478981687
+without_generic_PHA,cutinase_name,10,20,5,19,1.9,0.3704100429

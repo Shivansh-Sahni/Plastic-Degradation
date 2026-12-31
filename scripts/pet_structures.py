@@ -35,7 +35,20 @@ def letters(rs):
     return "".join(seq1(r.resname) for r in rs)
 
 
+def protein_only(chain):
+    """Compare isolated protein with protein. Waters and other ligands can mask a surface."""
+    for r in list(chain):
+        if r.id[0] != " " or "CA" not in r:
+            chain.detach_child(r.id)
+            continue
+        for atom in list(r):
+            if atom.element in {"H", "D"}:
+                r.detach_child(atom.id)
+    return chain
+
+
 def shape(chain):
+    chain = protein_only(chain)
     rs = residues(chain)
     s = letters(rs)
     # Whole isolated chain. Surface fractions are residue classes, not atom chemistry.
@@ -88,6 +101,14 @@ def compare(af, xt):
             sup = Superimposer()
             sup.set_atoms(*zip(*selected))
             fits[label + "_rmsd_A"] = sup.rms
+    for j, key in enumerate(("model", "crystal")):
+        # Keep the full protein as the occluding surface, then sum over identical positions.
+        common = [pair[j].get_parent() for pair in pairs]
+        area = sum(r.sasa for r in common)
+        fits[key + "_common_sasa_A2"] = area
+        for name, aa in [("aromatic", "FWY"), ("charged", "DEKR"), ("apolar", "AVILMFWY")]:
+            value = sum(r.sasa for r in common if seq1(r.resname) in aa)
+            fits[key + "_common_" + name + "_share"] = value / area
     return fits
 
 
@@ -124,8 +145,9 @@ def main():
                 rows.append(info)
                 if model == 0 and key in XRAY:
                     x = PARSER.get_structure(key, args.cache / (XRAY[key] + ".pdb"))[0]["A"]
+                    crystal = shape(x)
                     experiments.append(
-                        dict(enzyme=key, pdb=XRAY[key], **compare(chain, x), **shape(x))
+                        dict(enzyme=key, pdb=XRAY[key], **compare(chain, x), **crystal)
                     )
             print(key, offset, flush=True)
     require(len(experiments) == 8, "X-ray reference mismatch")

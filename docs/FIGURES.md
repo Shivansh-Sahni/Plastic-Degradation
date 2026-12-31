@@ -27,3 +27,13 @@ Within each of nine TfCut2 backgrounds, arrows compare the mean of two child wel
 Means and reported SDs from [Erickson et al.](https://doi.org/10.1038/s41467-022-35237-x), D7. The two panels use different buffers and y-axis scales. Raw concentrations should be compared across materials within a panel. The points are observed means. Connecting lines have no kinetic interpretation. [Data](../results/pet/time_course.csv)
 
 These figures are new visualizations of CC BY 4.0 source data. They change the grouping, calculations, and display. Credit the original authors, identify this reanalysis, and include the [license](https://creativecommons.org/licenses/by/4.0/) with reuse.
+
+## Figure 5. Choosing a short screen
+
+[Figure 5](figures/05-screen-search.png) compares averaged ranks for remeasured designs from three earlier groups. In A, an open circle marks each group and a diamond marks their unweighted mean. In B, the selected three-setting score is compared with each full panel. The horizontal lines span the central 95% of differences across 2,000 parent reweightings. R3–4 excludes the smallest group. In C, the five targets omit the selected temperature and pH combinations. Bars represent mean absolute errors on a fractional rank scale. See [decisions](../results/discovery/screen_retest.csv), [differences](../results/discovery/screen_uncertainty.csv), and [simulations](../results/discovery/simulation_evaluation.csv).
+
+## Figure 6. Relatedness and transfer
+
+[Figure 6](figures/06-relatedness.png) compares held-out R² in two tasks. A averages eight setting-specific scores for 81 designs. The additional identity filter also changes training sample size. B pools predictions over 50 numbered constructs with matching structures across seven held-out groups. Its target is the number of film conditions reporting nonzero products. See [design scores](../results/discovery/design_summary.csv), [size controls](../results/discovery/design_size_control.csv), and [breadth](../results/discovery/film_breadth.csv).
+
+Use `python scripts/discovery_figures.py` to render Figures 5 and 6. The [extended methods](DISCOVERY_METHODS.md) and [source register](../data/pet/README.md) apply.

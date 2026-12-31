@@ -44,5 +44,8 @@ jobs:
           python scripts/plot_results.py --check
           python scripts/check_release.py
           python scripts/make_explorer.py --check
+          python scripts/make_screen_reader.py --check
           plastic-pet --check
+          plastic-discovery --check
           python scripts/pet_figures.py
+          python scripts/discovery_figures.py

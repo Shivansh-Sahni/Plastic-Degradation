@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Water Is Life · PET screen comparisons</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f44;--sea:#006c64;--amber:#a84814;--mute:#466478;--line:#cddcde;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:#f4f8f7;margin:0}
+main,header>div{max-width:1100px;margin:auto;padding:32px 28px}header{color:white;background:#103349;border-top:6px solid #28b9a0}header p{margin:6px 0;color:#c5e5e2;max-width:750px}
+h1,h2,p{margin:0}h1{font:normal clamp(30px,4.3vw,50px)/1.2 Georgia,serif;margin:8px 0}
+h2{font-size:22px;margin-bottom:6px}h3{font-size:18px;margin:6px 0}small,.note,label{color:var(--mute);font-size:14px}
+.kicker{font-size:12px;font-weight:750;color:var(--sea);letter-spacing:.15em;text-transform:uppercase}
+header .kicker{color:#86e5d6}.box{background:white;border:1px solid var(--line);border-radius:14px;padding:24px;margin-bottom:22px}
+.controls,nav,.split,.metrics,.legend{display:flex;gap:16px;align-items:end;flex-wrap:wrap}nav{padding-bottom:16px;gap:6px}button,select{background:#fff;color:var(--ink);border:1px solid #9cb7bf;border-radius:7px;font:inherit;padding:9px 13px;cursor:pointer;max-width:100%}button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}select{display:block;margin-top:5px;font-size:15px}
+button:focus-visible,select:focus-visible{outline:3px solid #e4ac48;outline-offset:2px}.controls{margin:17px 0}.controls label{font-weight:600;max-width:100%}.split{align-items:stretch;margin:20px 0 8px;gap:30px}.split>div{flex:1 1 320px;min-width:0}.metrics{margin:16px 0;border-top:1px solid var(--line);padding-top:16px;gap:32px}.metrics strong{font-size:26px;display:block;color:var(--sea);line-height:1.25}.metrics span{font-size:13px;color:var(--mute)}
+.num,.metrics,.profile,.track{font-variant-numeric:tabular-nums}.track{display:grid;grid-template-columns:65px 1fr 56px;align-items:center;gap:12px;margin:12px 0;font-size:14px}.line,.band{height:12px;background:#e5edee;border-radius:4px;position:relative}.line i{height:100%;display:block;background:var(--sea);border-radius:4px}
+.callout{background:#edf7f4;border-left:4px solid var(--sea);padding:16px 18px;border-radius:0 8px 8px 0}.callout p{font-size:15px;margin-top:6px}
+#selected{font-weight:650;padding:10px 0;overflow-wrap:anywhere}.legend{gap:16px;margin:18px 0 12px;font-size:13px;color:var(--mute)}.profile{display:grid;grid-template-columns:136px 1fr 60px 60px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;font-size:14px}
+.band{height:9px;background:#eef1f3}.band i{background:#8dd7cc;height:100%;position:absolute;border-radius:3px}.band b,.band em{position:absolute;display:block;top:50%;transform:translate(-50%,-50%);border:1px solid white;width:13px;height:13px;background:var(--sea);border-radius:50%}.band em{background:var(--amber);border-radius:1px;transform:translate(-50%,-50%) rotate(45deg)}.teal{color:var(--sea)}.amber{color:var(--amber)}
+footer{font-size:13px;color:var(--mute)}footer a{color:var(--sea)}.note{margin:9px 0}#sim h3{overflow-wrap:anywhere}button:hover{border-color:var(--sea)}
+@media(max-width:620px){main,header>div{padding:22px 14px}.box{padding:17px}.profile{font-size:12px;grid-template-columns:87px 1fr 35px 35px;gap:5px}.metrics{gap:15px}.metrics strong{font-size:22px}nav button{font-size:14px;padding:8px 10px}.controls label{width:100%}select{width:100%}}
+</style></head>
+<body>
+<header><div><div class="kicker">Water Is Life &nbsp; / &nbsp; PET hydrolases</div><h1>Which screens travel well?</h1>
+<p>Explore a retrospective search across 16 assay settings. Earlier rounds determined the choices. A later round tested how well they held up.</p></div></header>
+<main>
+<nav aria-label="Analysis"><button id="pan" aria-pressed="true" aria-controls="search">Screen search</button><button id="dis" aria-pressed="false" aria-controls="sim">Simulated profiles</button></nav>
+<section id="search" class="box">
+<div class="kicker">Training · 191 published designs</div>
+<h2>Compare 696 possible panels</h2>
+<p class="note">Within each round, one replicate predicts the other replicate’s average powder rank. The search maximizes the weakest of the three round correlations.</p>
+<div class="controls"><label>Settings per design<select id="budget"><option>1</option><option>2</option><option selected>3</option></select></label>
+<label>Material<select id="kind"><option value="any">All panels</option><option value="C">Powder only</option><option value="F">Film only</option><option value="both">Both materials</option></select></label>
+<label>Panel by training rank<select id="candidate"></select></label>
+<button id="best">Show selected panel</button></div>
+<div class="metrics" aria-live="polite"><div><span>Worst round, r</span><strong id="worst"></strong></div><div><span>Training rank</span><strong id="place"></strong></div><div><span>Wins in 500 reweightings</span><strong id="wins"></strong></div></div>
+<div class="split"><div><h3>Agreement across replicates</h3><div id="bars"></div><p class="note">Bars span −1 to 1. Rounds 2, 3, and 4 contain 28, 74, and 89 designs. Reweighting varies the influence of whole designs.</p></div>
+<div class="callout"><div class="kicker">Fixed comparison · 58 retests</div><h3 id="later"></h3><div id="selected"></div>
+<p id="retest"></p><p class="note">This box follows the original winner for the chosen budget. Browsing alternatives leaves the later comparison fixed.</p></div></div>
+</section>
+<section class="box" id="sim" hidden><div class="kicker">Conditional simulation · 58 retests</div>
+<h2>Do simulated ranks match the later observations?</h2>
+<p class="note">The model uses the three selected powder settings. Each row shows 512 draws summarized by their mean and middle 90% range. Ranks are relative to the other retested designs from the same earlier round.</p>
+<div class="controls"><label>Earlier round<select id="round"><option>RND2</option><option selected>RND3</option><option>RND4</option></select></label><label>Published round-5 ID<select id="design"></select></label></div>
+<div class="legend"><span class="teal">● Simulated mean</span><span class="amber">◆ Observed rank</span><span>Shading covers the middle 90%</span></div>
+<div class="profile"><b>Powder °C / pH</b><span>0 &nbsp; → &nbsp; 1</span><b>Sim.</b><b>Obs.</b></div>
+<div id="chart" aria-live="polite"></div><p id="hit" class="note"></p>
+<p class="note">An asterisk marks an earlier input setting. Values are fractional midranks. Larger values indicate higher relative activity. Simulations do not measure conversion or uncertainty in a new water sample.</p></section>
+<footer>Source data from <a href="https://doi.org/10.1038/s41467-026-78471-3">Norton-Baker et al.</a> · Secondary analysis of published designs · C denotes crystalline powder and F denotes amorphous film. Panel labels give temperature in °C and pH. No environmental release was tested.</footer>
+</main>
+<script>
+"use strict";
+const D=/*TABLES*/;
+const by=id=>document.getElementById(id), put=(id,value)=>by(id).textContent=value;
+function opts(id,list){by(id).replaceChildren(...list.map(([k,v])=>new Option(v,k)))}
+function human(id){return id.split('|').map(v=>(v[0]==='C'?'Powder ':'Film ')+v.slice(1).replace('_',' °C · pH ')).join(' / ')}
+let subset=[];
+function choices(){
+ const k=+by('budget').value,kind=by('kind').value;
+ if(k===1 && kind==='both')by('kind').value='any';
+ by('kind').options[3].disabled=k===1;
+ const type=by('kind').value;
+ subset=D.space.filter(r=>r[1]===k).sort((a,b)=>b[3]-a[3]);
+ const pairs=subset.map((r,j)=>[j,(j+1)+'   ·   '+r[0].replaceAll('|','  +  ')]).filter(([j])=>{
+ const v=subset[j][0]; return type==='any'||(type==='both'?v.includes('C')&&v.includes('F'):!v.includes(type==='C'?'F':'C'))});
+ opts('candidate',pairs);render();
+}
+function render(){
+ const k=+by('budget').value,idx=+by('candidate').value,r=subset[idx];
+ put('worst',r[3].toFixed(3));put('place',(idx+1)+' / '+subset.length);put('wins',r[2]);
+ const bars=by('bars');bars.replaceChildren();
+ r.slice(4).forEach((v,j)=>{const row=document.createElement('div');row.className='track';
+ row.innerHTML='<span>Round '+(j+2)+'</span><div class="line"><i style="width:'+((v+1)*50)+'%"></i></div><b>'+v.toFixed(3)+'</b>';bars.append(row)});
+ const plan=D.plans.find(p=>+p.budget===k);put('later','Later agreement   ·   '+Number(plan.mean_r).toFixed(3));put('selected',human(plan.panel));
+ put('retest','Median agreement for all '+subset.length+' same-budget panels was '+Number(plan.median_panel_mean_r).toFixed(3)+'. '+plan.panels_higher+' scored higher than this selection. These are correlations of rank averages, equally weighted over three rounds.');
+}
+function designs(){opts('design',Object.keys(D.profiles[by('round').value]).sort().map(x=>[x,x]));profile()}
+function profile(){
+ const a=D.profiles[by('round').value][by('design').value],plot=by('chart');plot.replaceChildren();let hit=0;
+ for(const [id,included,l,m,h,y] of a){
+ const row=document.createElement('div');row.className='profile';if(y>=l&&y<=h)hit++;
+ row.innerHTML='<span>'+id.slice(1).replace('_',' / ')+(included?' *':'')+'</span><div class="band"><i style="left:'+100*l+'%;width:'+100*(h-l)+'%"></i><b style="left:'+100*m+'%"></b><em style="left:'+100*y+'%"></em></div><span class="teal">'+m.toFixed(2)+'</span><span class="amber">'+y.toFixed(2)+'</span>';plot.append(row)}
+ put('hit',hit+' of 8 observed ranks fall inside the simulated ranges for this design.');
+}
+by('budget').onchange=by('kind').onchange=choices;by('candidate').onchange=render;
+by('best').onclick=()=>{by('kind').value='any';choices()};by('round').onchange=designs;by('design').onchange=profile;
+for(const id of ['pan','dis'])by(id).onclick=()=>{for(const k of ['pan','dis'])by(k).setAttribute('aria-pressed',String(k===id));by('search').hidden=id==='dis';by('sim').hidden=id==='pan'};
+choices();designs();
+</script>
+</body></html>

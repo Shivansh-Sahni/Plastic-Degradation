@@ -22,3 +22,9 @@ runs/
 *.eml
 *.mbox
 *.sqlite*
+
+# Private recovered exports and optional model files
+Data.csv
+*.safetensors
+*.pt
+*.bundle

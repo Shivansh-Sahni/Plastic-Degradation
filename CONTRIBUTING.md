@@ -10,6 +10,11 @@ python -m unittest discover -s tests -v
 python -m plastic_degradation data/processed/complete_data.csv
 python -m plastic_degradation.verify
 python scripts/plot_results.py --check
+python -m plastic_degradation.pet --check
+python -m plastic_degradation.discovery --check
+python scripts/make_explorer.py --check
+python scripts/make_screen_reader.py --check
+python scripts/check_release.py
 ```
 
 For changes to evaluation, include the input digest, split unit, seeds, software versions and changed metrics. Write fresh outputs to `runs/`. Review changes against the reference CSVs before replacing anything in `results/`. Regenerate the chart with `python scripts/plot_results.py` if the grouped summary changes.

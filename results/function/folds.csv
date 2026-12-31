@@ -1,0 +1,101 @@
+split,fold,features,term,label,n,tagged,prevalence,AP,AUC
+random,1,length,GO:0005524,ATP binding,9031,1491,0.1650979958,0.2539772755,0.6497971916
+random,1,length,GO:0003677,DNA binding,9031,622,0.06887387886,0.08828693096,0.5497253746
+random,1,length,GO:0016787,hydrolase activity,9031,69,0.007640349906,0.008690225541,0.5201535307
+random,1,length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,10,0.001107297088,0.002729431722,0.7736891697
+random,1,length,GO:0004806,triacylglycerol lipase activity,9031,13,0.001439486214,0.002461874758,0.6716268318
+random,1,composition_length,GO:0005524,ATP binding,9031,1491,0.1650979958,0.3939545371,0.7678012371
+random,1,composition_length,GO:0003677,DNA binding,9031,622,0.06887387886,0.1921302178,0.7818158389
+random,1,composition_length,GO:0016787,hydrolase activity,9031,69,0.007640349906,0.01804486402,0.6389409067
+random,1,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,10,0.001107297088,0.02527969404,0.8590178472
+random,1,composition_length,GO:0004806,triacylglycerol lipase activity,9031,13,0.001439486214,0.008457684063,0.8033079141
+random,2,length,GO:0005524,ATP binding,9031,1458,0.1614439154,0.2408316402,0.6383839273
+random,2,length,GO:0003677,DNA binding,9031,627,0.06942752741,0.08673439799,0.5486753669
+random,2,length,GO:0016787,hydrolase activity,9031,59,0.006533052818,0.0085907795,0.5407652433
+random,2,length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,11,0.001218026797,0.004836133115,0.8115047369
+random,2,length,GO:0004806,triacylglycerol lipase activity,9031,21,0.002325323884,0.002896132394,0.5445008192
+random,2,composition_length,GO:0005524,ATP binding,9031,1458,0.1614439154,0.3741411738,0.7582040521
+random,2,composition_length,GO:0003677,DNA binding,9031,627,0.06942752741,0.1775245744,0.7544102565
+random,2,composition_length,GO:0016787,hydrolase activity,9031,59,0.006533052818,0.0152657999,0.7018747591
+random,2,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,11,0.001218026797,0.048055709,0.9125881879
+random,2,composition_length,GO:0004806,triacylglycerol lipase activity,9031,21,0.002325323884,0.004381961009,0.6969557634
+random,3,length,GO:0005524,ATP binding,9031,1402,0.1552430517,0.2356904769,0.641901566
+random,3,length,GO:0003677,DNA binding,9031,614,0.06798804119,0.09044883843,0.5591263067
+random,3,length,GO:0016787,hydrolase activity,9031,70,0.007751079615,0.009500151228,0.5343799321
+random,3,length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,10,0.001107297088,0.003587659172,0.816029265
+random,3,length,GO:0004806,triacylglycerol lipase activity,9031,19,0.002103864467,0.002401671587,0.5646039199
+random,3,composition_length,GO:0005524,ATP binding,9031,1402,0.1552430517,0.3662158779,0.7705991422
+random,3,composition_length,GO:0003677,DNA binding,9031,614,0.06798804119,0.1585116368,0.7466493087
+random,3,composition_length,GO:0016787,hydrolase activity,9031,70,0.007751079615,0.01541840464,0.6479012228
+random,3,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,10,0.001107297088,0.02375569185,0.9612570668
+random,3,composition_length,GO:0004806,triacylglycerol lipase activity,9031,19,0.002103864467,0.009192054342,0.7722860747
+random,4,length,GO:0005524,ATP binding,9031,1457,0.1613331857,0.2464197591,0.6505033656
+random,4,length,GO:0003677,DNA binding,9031,610,0.06754512236,0.08921334137,0.5474246663
+random,4,length,GO:0016787,hydrolase activity,9031,69,0.007640349906,0.007812119102,0.4753354744
+random,4,length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,6,0.0006643782527,0.001953750611,0.6630378578
+random,4,length,GO:0004806,triacylglycerol lipase activity,9031,17,0.001882405049,0.001719853763,0.4669207377
+random,4,composition_length,GO:0005524,ATP binding,9031,1457,0.1613331857,0.3714406069,0.7565839063
+random,4,composition_length,GO:0003677,DNA binding,9031,610,0.06754512236,0.1780262898,0.758082156
+random,4,composition_length,GO:0016787,hydrolase activity,9031,69,0.007640349906,0.01655189579,0.6852313633
+random,4,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,6,0.0006643782527,0.01418103204,0.8140720222
+random,4,composition_length,GO:0004806,triacylglycerol lipase activity,9031,17,0.001882405049,0.004269257882,0.7060128689
+random,5,length,GO:0005524,ATP binding,9031,1426,0.1579005647,0.2461744599,0.6517403845
+random,5,length,GO:0003677,DNA binding,9031,629,0.06964898682,0.09143863565,0.5449058423
+random,5,length,GO:0016787,hydrolase activity,9031,61,0.006754512236,0.005517383233,0.4223001992
+random,5,length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,14,0.001550215923,0.004917064598,0.74907714
+random,5,length,GO:0004806,triacylglycerol lipase activity,9031,18,0.001993134758,0.001869024176,0.4609761209
+random,5,composition_length,GO:0005524,ATP binding,9031,1426,0.1579005647,0.3881085255,0.778021675
+random,5,composition_length,GO:0003677,DNA binding,9031,629,0.06964898682,0.1818446021,0.7739127522
+random,5,composition_length,GO:0016787,hydrolase activity,9031,61,0.006754512236,0.01647054607,0.6529981541
+random,5,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",9031,14,0.001550215923,0.02458011096,0.7609911437
+random,5,composition_length,GO:0004806,triacylglycerol lipase activity,9031,18,0.001993134758,0.003618829315,0.6942687723
+organism_token,1,length,GO:0005524,ATP binding,9482,1184,0.1248681713,0.190494275,0.6421891998
+organism_token,1,length,GO:0003677,DNA binding,9482,617,0.0650706602,0.07503179892,0.5360803736
+organism_token,1,length,GO:0016787,hydrolase activity,9482,38,0.004007593335,0.003597026543,0.4285998908
+organism_token,1,length,GO:0016788,"hydrolase activity, acting on ester bonds",9482,8,0.0008437038599,0.004198637298,0.755581064
+organism_token,1,length,GO:0004806,triacylglycerol lipase activity,9482,17,0.001792870702,0.00185733253,0.5191945558
+organism_token,1,composition_length,GO:0005524,ATP binding,9482,1184,0.1248681713,0.2955157267,0.7538554349
+organism_token,1,composition_length,GO:0003677,DNA binding,9482,617,0.0650706602,0.1396912812,0.7376394157
+organism_token,1,composition_length,GO:0016787,hydrolase activity,9482,38,0.004007593335,0.007504362122,0.6052380793
+organism_token,1,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",9482,8,0.0008437038599,0.007168943762,0.801047604
+organism_token,1,composition_length,GO:0004806,triacylglycerol lipase activity,9482,17,0.001792870702,0.005885187984,0.750722476
+organism_token,2,length,GO:0005524,ATP binding,8919,1249,0.1400381209,0.2174659263,0.6496463925
+organism_token,2,length,GO:0003677,DNA binding,8919,715,0.08016593789,0.08628196721,0.523478143
+organism_token,2,length,GO:0016787,hydrolase activity,8919,58,0.006502971185,0.007908844508,0.5054131043
+organism_token,2,length,GO:0016788,"hydrolase activity, acting on ester bonds",8919,6,0.0006727211571,0.002721847478,0.7871835147
+organism_token,2,length,GO:0004806,triacylglycerol lipase activity,8919,16,0.001793923086,0.001743257219,0.496409216
+organism_token,2,composition_length,GO:0005524,ATP binding,8919,1249,0.1400381209,0.3384916985,0.7597779919
+organism_token,2,composition_length,GO:0003677,DNA binding,8919,715,0.08016593789,0.234612446,0.8012450007
+organism_token,2,composition_length,GO:0016787,hydrolase activity,8919,58,0.006502971185,0.01371003269,0.6962357327
+organism_token,2,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",8919,6,0.0006727211571,0.1518989985,0.8849433412
+organism_token,2,composition_length,GO:0004806,triacylglycerol lipase activity,8919,16,0.001793923086,0.00525382451,0.7629942154
+organism_token,3,length,GO:0005524,ATP binding,8918,1691,0.1896165059,0.3173711441,0.6749331082
+organism_token,3,length,GO:0003677,DNA binding,8918,617,0.06918591612,0.08506985153,0.5098799875
+organism_token,3,length,GO:0016787,hydrolase activity,8918,83,0.009307019511,0.01125398413,0.5052461118
+organism_token,3,length,GO:0016788,"hydrolase activity, acting on ester bonds",8918,21,0.002354788069,0.005414303468,0.7714478396
+organism_token,3,length,GO:0004806,triacylglycerol lipase activity,8918,18,0.002018389773,0.002264163224,0.5396441948
+organism_token,3,composition_length,GO:0005524,ATP binding,8918,1691,0.1896165059,0.4100656181,0.7640451893
+organism_token,3,composition_length,GO:0003677,DNA binding,8918,617,0.06918591612,0.1804698086,0.7748192647
+organism_token,3,composition_length,GO:0016787,hydrolase activity,8918,83,0.009307019511,0.01523832482,0.520116459
+organism_token,3,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",8918,21,0.002354788069,0.01441880452,0.8715671949
+organism_token,3,composition_length,GO:0004806,triacylglycerol lipase activity,8918,18,0.002018389773,0.004602724288,0.7057990012
+organism_token,4,length,GO:0005524,ATP binding,8918,1554,0.1742543171,0.2545617027,0.6370947362
+organism_token,4,length,GO:0003677,DNA binding,8918,604,0.06772819018,0.09297979071,0.5813322338
+organism_token,4,length,GO:0016787,hydrolase activity,8918,70,0.007849293564,0.006174838498,0.3977371803
+organism_token,4,length,GO:0016788,"hydrolase activity, acting on ester bonds",8918,9,0.001009194887,0.002729105653,0.6881867275
+organism_token,4,length,GO:0004806,triacylglycerol lipase activity,8918,18,0.002018389773,0.002362994189,0.5719007491
+organism_token,4,composition_length,GO:0005524,ATP binding,8918,1554,0.1742543171,0.386320669,0.7538644119
+organism_token,4,composition_length,GO:0003677,DNA binding,8918,604,0.06772819018,0.1831458563,0.750412812
+organism_token,4,composition_length,GO:0016787,hydrolase activity,8918,70,0.007849293564,0.01705802646,0.7296838672
+organism_token,4,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",8918,9,0.001009194887,0.001608028617,0.6312093888
+organism_token,4,composition_length,GO:0004806,triacylglycerol lipase activity,8918,18,0.002018389773,0.005789071594,0.732659176
+organism_token,5,length,GO:0005524,ATP binding,8918,1556,0.1744785826,0.289830995,0.6517749208
+organism_token,5,length,GO:0003677,DNA binding,8918,549,0.06156088809,0.1359807347,0.6020908109
+organism_token,5,length,GO:0016787,hydrolase activity,8918,79,0.00885848845,0.01113789222,0.5346185848
+organism_token,5,length,GO:0016788,"hydrolase activity, acting on ester bonds",8918,7,0.0007849293564,0.003784727377,0.8132324414
+organism_token,5,length,GO:0004806,triacylglycerol lipase activity,8918,19,0.002130522539,0.002887516347,0.5462115791
+organism_token,5,composition_length,GO:0005524,ATP binding,8918,1556,0.1744785826,0.4107665873,0.767351574
+organism_token,5,composition_length,GO:0003677,DNA binding,8918,549,0.06156088809,0.112054461,0.6945499492
+organism_token,5,composition_length,GO:0016787,hydrolase activity,8918,79,0.00885848845,0.01546693262,0.6642139769
+organism_token,5,composition_length,GO:0016788,"hydrolase activity, acting on ester bonds",8918,7,0.0007849293564,0.002907888305,0.785561986
+organism_token,5,composition_length,GO:0004806,triacylglycerol lipase activity,8918,19,0.002130522539,0.003969279888,0.6699215169

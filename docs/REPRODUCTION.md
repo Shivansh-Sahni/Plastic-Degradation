@@ -8,13 +8,19 @@ The defaults preserve source data and write under `runs/`. Run commands at the r
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 python scripts/check_release.py
 python scripts/make_explorer.py --check
+python scripts/make_screen_reader.py --check
 python -m unittest discover -s tests -v
 plastic-pet --check
+plastic-discovery --check
 plastic-pet
 python scripts/pet_figures.py --results runs/pet --out runs/figures
+plastic-discovery
+python scripts/discovery_figures.py --out runs/figures
 ```
 
 The [offline explorer](explorer.html) stores the 162 shortlist comparisons locally. Rebuild it with `python scripts/make_explorer.py` under runs/. The release check verifies source and result bytes, key numerical claims, and local documentation links. The study check recreates all tables from the two workbooks, archived exports, manual source facts, and cached model features. It compares tables with relative tolerance 10⁻⁶ and absolute tolerance 10⁻⁷. Rerendered figures may differ in file bytes due to fonts and library versions. The CI workflow verifies the checked-in artwork and tests rendering.
+
+The [discovery extension](DISCOVERY.md) checks a further 28 tables in a separate output directory. The two figure scripts together produce six figures in PDF, SVG, and PNG. The discovery figure script uses the checked-in tables. Rebuild the [screen reader](screens.html) with `python scripts/make_screen_reader.py`. It uses only local tables. Its default target is `docs/screens.html`. The [function benchmark](../results/function/README.md) requires the original private archive for refitting and exports aggregate scores only.
 
 ## Optional feature regeneration
 

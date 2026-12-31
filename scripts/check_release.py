@@ -76,6 +76,27 @@ def verify_claims():
         [0.83619939, 0.52672191, 0.12795266],
         atol=1e-7,
     )
+    path = Path("results/discovery")
+    panels = pd.read_csv(path / "screen_summary.csv")
+    chosen = panels.query("fit=='all' and budget==3").iloc[0]
+    assert chosen.panel == "C50_5.5|C70_4.5|C70_7.5"
+    np.testing.assert_allclose(
+        [chosen.mean_r, chosen.median_panel_mean_r], [0.86686636, 0.69225631], atol=1e-7
+    )
+    sim = pd.read_csv(path / "simulation_evaluation.csv").query(
+        "scope=='five_other' and model=='selected'"
+    )
+    np.testing.assert_allclose(
+        [sim.mae.mean(), sim.coverage_90.mean()], [0.171, 0.842], atol=0.0005
+    )
+    models = (
+        pd.read_csv(path / "design_summary.csv")
+        .query("model=='film_sequence'")
+        .sort_values("split")
+    )
+    np.testing.assert_allclose(models.r2, [0.5807455124, -0.2596853163], atol=1e-7)
+    tests = pd.read_csv(path / "film_patterns.csv")
+    np.testing.assert_allclose(tests.family_p.min(), 0.2665)
     print("Headline values verified")
 
 

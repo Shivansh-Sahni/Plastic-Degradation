@@ -1,8 +1,10 @@
 # Does a PET film screen pick the right enzyme for powder?
 
+**Water Is Life · Computational study of PET hydrolysis**
+
 An enzyme can rank highly on one form of polyethylene terephthalate (PET) and lose its lead on another. This project measures the cost of that mismatch using published activity measurements, including a second round of measurements on the same computationally designed proteins.
 
-[Study report](docs/STUDY.md) · [Offline explorer](docs/explorer.html) · [Methods](docs/ANALYSIS.md) · [Source data](data/pet/README.md) · [Results index](results/pet/README.md) · [Reproduce](#quickstart)
+[Study report](docs/STUDY.md) · [Screen search](docs/DISCOVERY.md) · [Assay explorer](docs/explorer.html) · [Methods](docs/ANALYSIS.md) · [Source data](data/pet/README.md) · [Results index](results/pet/README.md) · [Reproduce](#quickstart)
 
 ![Film and powder ranks versus a later powder assay, with performance retained when one to three designs advance](docs/figures/01-retest.png)
 
@@ -14,9 +16,25 @@ An enzyme can rank highly on one form of polyethylene terephthalate (PET) and lo
 
 The core datasets come from [Norton-Baker et al.](https://doi.org/10.1038/s41467-026-78471-3) and [Erickson et al.](https://doi.org/10.1038/s41467-022-35237-x). [Ahituv et al.](https://doi.org/10.1002/pro.70282) already compared rank transfer across PET forms. The focus here is selection under a fixed budget, later measurements, and matched design effects. This is secondary research. No new enzyme was produced or tested. The data do not establish performance in natural water.
 
+## How much screening is enough?
+
+The [extended analysis](docs/DISCOVERY.md) used 191 earlier designs to choose small screening panels. The search recursively exchanged settings, checked every candidate at each budget, and compared the fixed choices with 58 later retests. The selected three-setting powder screen achieved mean correlation **0.867** with later powder rankings, versus **0.855** for all eight powder settings. The uncertainty range for the difference spans zero. This comparison is exploratory.
+
+![Screen selection, parent-block sensitivity, and rank simulation error](docs/figures/05-screen-search.png)
+
+| Question | Evidence |
+|---|---|
+| Which combinations did the search consider? | [Explore 696 panels and simulated profiles](docs/screens.html) · [Search history](results/discovery/screen_trace.csv) |
+| How much does relatedness affect predictions? | [Parent and identity holdouts](docs/figures/06-relatedness.png) · [Condition scores](results/discovery/design_conditions.csv) |
+| What do sequence and surface properties explain? | [19 feature tests](results/discovery/film_patterns.csv) · [Model and crystal comparisons](results/discovery/structure_agreement.csv) |
+| Are enzyme names or taxon labels more informative? | [Archive chemistry](data/discovery/README.md) · [Blocked analysis](results/discovery/archive_prediction.csv) |
+| Can a historical functional annotation be predicted? | [Separate GO benchmark](results/function/README.md) |
+
+The generative model simulates joint assay ranks for published proteins. It does not create new enzyme sequences. Read the [methods](docs/DISCOVERY_METHODS.md) and [result index](results/discovery/README.md) for uncertainty, data overlap, and limitations.
+
 ## Inspect individual decisions
 
-Open [explorer.html](docs/explorer.html) locally in a browser. Switch between the retested designs and the three-material comparison. Select temperature, buffer, and shortlist size to see the top choices and compare the measured target values. No server or installation is needed.
+Download and open the HTML files locally. Use [screens.html](docs/screens.html) to compare panel budgets and inspect each simulation against observed ranks. Open [explorer.html](docs/explorer.html) locally in a browser. Switch between the retested designs and the three-material comparison. Select temperature, buffer, and shortlist size to see the top choices and compare the measured target values. No server or installation is needed.
 
 ## Quickstart
 
@@ -29,10 +47,12 @@ python -m pip install -c constraints.txt '.[pet]'
 python -m unittest discover -s tests -v
 python scripts/check_release.py
 plastic-pet --check
+plastic-discovery --check
 python scripts/pet_figures.py
+python scripts/discovery_figures.py
 ```
 
-After installation the commands above work offline. The check builds all 42 PET result tables in a temporary directory and compares them with the references. Use `plastic-pet` to keep a fresh set in `runs/pet/`. Figures go to `runs/figures/` in PDF, SVG, and 300 dpi PNG. [Optional feature regeneration](docs/REPRODUCTION.md) covers frozen ESM-2, structural descriptors, and MMseqs2. [Figure notes](docs/FIGURES.md) explain the plots.
+After installation the commands above work offline. The two checks rebuild 42 primary tables and 28 exploratory tables in temporary directories and compare them with the references. Use `plastic-pet` and `plastic-discovery` to keep fresh outputs under `runs/`. Figures go to `runs/figures/` in PDF, SVG, and 300 dpi PNG. [Optional feature regeneration](docs/REPRODUCTION.md) covers frozen ESM-2, structural descriptors, and MMseqs2. [Figure notes](docs/FIGURES.md) explain the plots.
 
 ## Original computational project
 
