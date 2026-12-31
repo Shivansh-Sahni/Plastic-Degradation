@@ -1,0 +1,4 @@
+a8d38c5c059f4a1256bccc7867c088377c5fb37c9ec700caf993ff42cc661649 4CG1.pdb https://files.rcsb.org/download/4CG1.pdb
+cec008c0978132c006e86b63edcf6d1cd557482561c2f41b7538ead8683fe0d1 4CG2.pdb https://files.rcsb.org/download/4CG2.pdb
+487fc0f0a141ca392d59fc1d6dbd988568e6588db45fb71de1371ed73d2d67af 4CG3.pdb https://files.rcsb.org/download/4CG3.pdb
+4d7bddca25f42e399f788563457a470b1cd40e50498ffc279c2f775519182681 5ZOA.pdb https://files.rcsb.org/download/5ZOA.pdb

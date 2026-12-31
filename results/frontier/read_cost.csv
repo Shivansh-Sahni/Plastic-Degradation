@@ -1,0 +1,13 @@
+source,view,routes,opposed_endpoints,film,powder,relative_gap,either,full,powder_chosen,film_reads_per_route,powder_reads_per_route,relative_gap_reads_per_route
+control_50,envelope,128,8,0,0,0,0,0,2,2,2,2
+control_70,envelope,128,0,0,0,0,0,0,0,,,
+control_50,mean,128,28,0,6,3,6,6,8,2,1.785714286,1.892857143
+control_70,mean,128,0,0,0,0,0,0,0,,,
+designed_50,envelope,448,68,22,7,25,27,34,26,1.676470588,1.897058824,1.632352941
+designed_70,envelope,448,2,0,0,0,0,0,0,2,2,2
+designed_50,mean,448,160,74,57,92,104,122,30,1.5375,1.64375,1.425
+designed_70,mean,448,12,0,0,0,0,0,0,2,2,2
+conditions_FA,mean,9120,1520,458,568,561,833,1136,606,1.698684211,1.626315789,1.630921053
+conditions_FA,sd_stress,9120,1212,213,360,324,518,849,456,1.824257426,1.702970297,1.732673267
+conditions_FC,mean,9120,1516,430,511,542,774,1035,520,1.716358839,1.66292876,1.642480211
+conditions_FC,sd_stress,9120,1194,188,353,317,495,774,372,1.842546064,1.704355109,1.734505863

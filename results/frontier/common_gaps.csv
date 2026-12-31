@@ -1,0 +1,13 @@
+source,view,eligible_routes,distinct_middles,in_endpoints,unseen,nonempty_intersection,both_reads,film_reads,powder_reads,policy_reads,oracle_reads
+control_50,envelope,8,7,0,7,6,14,14,14,14,14
+control_70,envelope,0,0,0,0,0,0,0,0,0,0
+control_50,mean,28,18,0,18,15,36,36,30,33,30
+control_70,mean,0,0,0,0,0,0,0,0,0,0
+designed_50,envelope,68,33,14,19,19,38,36,38,36,36
+designed_70,envelope,2,2,0,2,2,4,4,4,4,4
+designed_50,mean,160,51,40,11,7,22,21,22,21,21
+designed_70,mean,12,10,0,10,10,20,20,20,20,20
+conditions_FA,mean,1520,281,207,74,66,148,147,140,147,139
+conditions_FA,sd_stress,1212,264,178,86,77,172,171,167,171,166
+conditions_FC,mean,1516,312,224,88,79,176,174,168,173,166
+conditions_FC,sd_stress,1194,276,183,93,88,186,185,178,183,177

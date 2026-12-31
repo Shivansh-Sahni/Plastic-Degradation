@@ -1,0 +1,49 @@
+area,label,doi,epmc,openalex,queries
+Generation,OpenPETase preprint,10.64898/2026.12.01.769756,PPR:PPR1385977,W7242567048,01|02|03|11|18|25|OA
+Generation,Megascale recombination preprint,10.64898/2026.09.18.752806,PPR:PPR1324972,W7214036141,01|03|04|06|11|25|OA
+Generation,Norton-Baker and colleagues,10.1038/s41467-026-78471-3,MED:42977755,W7225154368,01|03|09|17|18|25|OA
+Generation,Sequence clusters,10.1126/science.adp5637,MED:39745946,W4406019873,01|25|OA
+Generation,Ancestral reconstruction,10.1126/sciadv.ads8318,MED:40367179,W4410357901,01|02|07|11|25|OA
+Generation,Structure-guided discovery,10.1038/s41467-025-61599-z,MED:40617831,W4412048048,01|02|03|12|16|18|21|25|OA
+Generation,Natural diversity and machine learning,10.1021/acscatal.5c03460,MED:40995134,W4413968075,01|02|05|06|09|16|17|18|25|OA
+Engineering,LCC engineering,10.1038/s41586-020-2149-4,MED:32269349,W3015207233,01|02|03|25|OA
+Engineering,DuraPETase,10.1021/acscatal.0c05126,,W3121331573,OA
+Engineering,FAST-PETase,10.1038/s41586-022-04599-z,MED:35478237,W4224988655,01|02|15|16|18|25|OA
+Engineering,HotPETase,10.1038/s41929-022-00821-3,,W4292865836,OA
+Engineering,Correlated changes,10.1016/j.biortech.2024.130929,MED:38838832,W4399327614,01|02|07|09|25|OA
+Engineering,PHL7 series,10.1038/s41467-026-70868-4,MED:42140896,W7161288919,01|02|03|09|12|16|18|25|OA
+Engineering,IsPETase M8,10.1016/j.biortech.2026.136218,MED:43008862,,02|03|13|16
+Engineering,PET-KR1,10.1016/j.jhazmat.2026.144471,MED:43159951,W7167884377,01|02|12|16|21|25|OA
+Engineering,Postconsumer PET,10.1016/j.synbio.2026.06.003,MED:42433475,W7167040275,01|02|03|08|09|12|13|16|18|24|25|OA
+TfCut2,Calcium site,10.1002/2211-5463.12053,MED:27419048,,02|09|16
+TfCut2,4Mz,10.1016/j.jhazmat.2022.128816,MED:35390614,W4220978363,01|02|12|25|OA
+TfCut2,Rational mutagenesis,10.1002/bit.28305,MED:36514261,,02|03|08|09|12
+TfCut2,Textiles,10.3389/fsysb.2026.1914536,MED:42774240,W7211948870,01|02|03|05|17|18|25|OA
+Assays,Erickson and colleagues,10.1038/s41467-022-35237-x,MED:36543766,W4312044978,01|02|05|11|16|18|25|OA
+Assays,PANDA review,10.1002/pro.70282,MED:40944418,W4414162598,01|02|25|OA
+Assays,Standardization,10.1038/s41467-025-60016-9,MED:40393972,W4410519697,01|02|14|17|25|OA
+Assays,Environmental matrices,10.1186/s43591-025-00132-x,,,
+Assays,Interface loss,10.1021/acssuschemeng.5c13215,MED:42245522,W7161796042,01|02|05|14|15|25|OA
+Assays,Surface remodeling preprint,10.64898/2026.09.02.749009,PPR:PPR1312986,W7208818986,01|09|13|14|25|OA
+Assays,Spatial array,10.1021/acssynbio.6c00682,MED:43202614,W7252695012,02|09|14|OA
+Assays,Single-molecule measurement,10.1002/smll.75670,MED:42706806,W7211970946,01|02|09|13|14|16|25|OA
+Structure,Deposited TfCut2 structures,10.1007/s00253-014-5672-0,MED:24728714,,02|03|09
+Structure,PET affinity,10.1186/s12896-026-01173-7,MED:42374346,W4416763353,01|02|03|06|11|12|25|OA
+Structure,Pre-reaction states,10.3390/catal16100906,,W7221697697,OA
+Structure,Spatial preferences preprint,10.64898/2026.12.11.773236,PPR:PPR1393705,W7252466088,01|02|03|08|25|OA
+Methods,Kemeny ranking,10.1016/j.tcs.2009.08.033,,,
+Methods,Shapley allocation,10.1515/9781400829156-012,,,
+Methods,Mutant cycles,10.1016/S1359-0278(96)00056-9,,,
+Methods,Ordinal interaction inference,10.7554/eLife.51004,,,
+Methods,ESM family,10.1126/science.ade2574,,,
+Methods,Evaluation practices,10.1021/acs.jcim.5c01983,,,
+Assays,HyDB preprint,10.21203/rs.3.rs-10831842/v1,PPR:PPR1307364,W7204519792,01|02|16|20|25|OA
+Assays,HyDB 1.9 archive,10.5281/zenodo.22114476,,,
+Assays,LCC product measurements,10.1021/acscatal.4c04321,MED:39386920,W4402558395,01|02|05|06|09|10|16|17|25|OA
+Methods,Condition-aware preregistration,10.5281/zenodo.21330739,,,
+Methods,PET-Prob preregistration,10.5281/zenodo.21330816,,,
+Methods,PET-Prob development results,10.5281/zenodo.21446000,,,
+Methods,InterPET,10.64898/2026.08.18.745360,PPR:PPR1304155,W7204032598,01|08|17|18|21|25|OA
+Methods,Relative activity benchmark,10.21203/rs.3.rs-9154046/v1,,,
+Engineering,Substrate and background,10.1016/j.bej.2024.109420,,W4400235930,OA
+Methods,Chains and antichains,10.1080/00029890.1971.11992886,,,

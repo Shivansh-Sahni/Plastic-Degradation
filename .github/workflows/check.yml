@@ -45,7 +45,10 @@ jobs:
           python scripts/check_release.py
           python scripts/make_explorer.py --check
           python scripts/make_screen_reader.py --check
+          python scripts/make_rank_reader.py --check
           plastic-pet --check
           plastic-discovery --check
+          plastic-frontier --check
           python scripts/pet_figures.py
           python scripts/discovery_figures.py
+          python scripts/frontier_figures.py

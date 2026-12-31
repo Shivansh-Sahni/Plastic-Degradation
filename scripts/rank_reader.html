@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>PET rankings and material reversals · Water Is Life</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f5;color:#152f44;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:auto;padding:40px 32px 60px}p{max-width:75ch;margin:.4em 0 1.2em}h1,h2,h3{line-height:1.13;margin:12px 0}h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.04em}h2{font-size:clamp(24px,3.2vw,32px);letter-spacing:-.03em}
+.kicker{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.13em;color:#00695f}header{border-top:4px solid #00695f;padding-top:16px}
+section{background:white;padding:28px;margin-top:20px;border:1px solid #d9e3e3;border-radius:14px}
+label,legend,.label{font-size:14px;font-weight:600}select{font:inherit;font-size:15px;background:white;color:#163349;padding:9px 12px;border:1px solid #93a8af;border-radius:6px;max-width:100%;display:block;margin:5px 0 0}
+.grid,.controls,.choices{display:flex;align-items:flex-start;gap:22px;flex-wrap:wrap}.grid{align-items:stretch}.grid>div{flex:1;min-width:0}
+fieldset{padding:0;border:0;margin:0;min-width:0}input{accent-color:#006e63}.choices{gap:6px;align-items:center;min-height:44px;margin-top:4px}
+.choices label{cursor:pointer;border-radius:5px;background:#f2f5f5;padding:9px 12px}.choices label:has(:checked){background:#d5f2eb;color:#00564f}
+.number{font-size:clamp(37px,5vw,61px);font-weight:700;letter-spacing:-.055em;line-height:1.15;color:#00695f}
+.result{padding:20px 0;border-top:1px solid #d8e3e3;margin-top:22px}
+.result .big{font-weight:650;font-size:19px}.stack{height:18px;background:#b74d21;border-radius:4px;overflow:hidden;margin:12px 0}
+.stack i{display:block;background:#00796d;height:100%}
+.small,footer{color:#4b6575;font-size:14px}.row{display:grid;grid-template-columns:6.5em 1fr 4em;gap:12px;align-items:center;margin:16px 0;font-size:14px}
+.bar{height:14px;background:#e5eeef;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#355fa3}
+.note{padding:14px 16px;border-left:3px solid #bd5528;background:#fbf3ec;font-size:14px;margin-top:8px}.grid .label{margin-bottom:10px}
+#path{background:#eef6f4;padding:18px;margin:18px 0 0;border-radius:9px}
+input[type=range]{width:100%;margin:16px 0 4px;display:block}.ends{display:flex;justify-content:space-between;font-size:14px}
+#answer{color:#005c55}footer{padding:16px 4px 0}output{font-variant-numeric:tabular-nums}a{color:#005a69}
+@media(max-width:690px){main{padding:18px 12px}section{padding:18px}.grid{display:block}.grid>div+div{padding-top:14px}.choices label{font-size:13px;padding:8px}.controls{gap:12px}.row{gap:6px;grid-template-columns:6.2em 1fr 3.5em}}
+#five{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+#five select{width:100%;font-variant-numeric:tabular-nums}
+#proof{margin:20px 0 0;border-top:1px solid #d9e3e3;padding-top:10px;overflow-wrap:anywhere}
+#proof strong{color:#00695f}
+#proof .example{background:#eef6f4;border-radius:6px;padding:12px 15px;margin:10px 0;font-variant-numeric:tabular-nums}
+#five option:disabled{color:#668489}
+@media(max-width:465px){#five{grid-template-columns:1fr 1fr}#five select{padding:8px 4px;font-size:14px}}
+</style>
+<main>
+<header><div class="kicker">Water Is Life &nbsp; / &nbsp; PET hydrolysis</div>
+<h1>Can one enzyme ranking fit every setting?</h1>
+<p>Use reported measurements on polyethylene terephthalate (PET) to explore the agreement limit, test a shortlist against the measured profiles and see what an unmeasured intermediate could change.</p></header>
+<noscript>Open this file in a browser with JavaScript enabled to change the comparisons.</noscript>
+<section>
+<div class="kicker">01 &nbsp; / &nbsp; A limit on ranking</div>
+<h2>How much context does the ranking get?</h2>
+<p>Give a vote to the higher measured protein in each pair at each setting. Each checked factor allows a separate order for its different values.</p>
+<div class="controls">
+<label>Measured panel<select id="panel"><option value="TfCut2">Round 5 · 81 designs</option><option value="RND2">Round 2 · 28 designs</option><option value="RND3">Round 3 · 74 designs</option><option value="RND4">Round 4 · 89 designs</option><option value="Erickson">Erickson · 18 enzymes</option></select></label>
+<label>Comparison rule<select id="view"><option value="mean">Means</option><option value="stress" id="stress">Separated duplicates</option></select></label>
+<fieldset><legend>Factors available</legend><div class="choices">
+<label><input type="checkbox" id="temperature"> Temperature</label>
+<label><input type="checkbox" id="medium"> <span id="mediumText">pH</span></label>
+<label><input type="checkbox" id="material"> PET form</label>
+</div></fieldset></div>
+<div class="grid result" aria-live="polite"><div><div class="label">Best possible agreement on these observations</div><output id="rate" class="number"></output>
+<div class="stack"><i id="fill"></i></div><div id="loss" class="big"></div><div id="cycle" class="small"></div></div>
+<div><div class="label">Share of conflicts resolved by each factor</div>
+<div id="bars"></div>
+<div class="small">Averages across all six orders of adding context. The shares describe this panel, regardless of which boxes are checked.</div></div></div>
+<div class="note" id="context"></div>
+</section>
+<section>
+<div class="kicker">02 &nbsp; / &nbsp; Round 5 duplicate means</div>
+<h2>Can any five designs keep their order?</h2>
+<p>The 81 designs fall into four levels of 13, 27, 32 and 9. Within each level every pair trades places somewhere across the 16 settings. Pick any five designs. Two must share a level. The reader finds two measured settings where that pair changes order.</p>
+<div id="five"></div>
+<div id="proof" aria-live="polite"></div>
+<p class="small">The initial four designs are one of 57 groups of four with a consistent order. The number is a display ID, not a rank. A design sits one level above the highest level of any design it matches or exceeds everywhere and beats somewhere. This argument uses duplicate means, independently of the controls above. If only separated duplicate ranges count, up to eight designs admit a consistent order with evidence for every pair.</p>
+</section>
+<section>
+<div class="kicker">03 &nbsp; / &nbsp; A missing measurement</div>
+<h2>Does a step reverse direction?</h2>
+<p>Each example has two measured endpoints. Film and powder change in opposite directions. Imagine one intermediate on a two-step path. Can a reading on one material prove that at least one step moved in opposite directions on the two materials?</p>
+<div class="controls">
+<label>Measured endpoints at 50 °C<select id="example"></select></label>
+<label>Material revealed<select id="mat"><option value="F">Film</option><option value="C">Crystalline powder</option></select></label>
+</div>
+<div id="path">
+<div id="anchors" class="small"></div><label for="reading">Illustrative intermediate &nbsp; <output id="value"></output></label>
+<input type="range" id="reading" min="-20" max="120" step="1" value="50">
+<div class="ends"><span>Below or at lower endpoint</span><span>Above upper endpoint</span></div>
+<div aria-live="polite"><h3 id="answer"></h3><div id="why"></div></div>
+</div>
+<p class="small">The slider supplies a hypothetical value in the reported units of mM product per mg enzyme. It gives no prediction for a generated sequence. Only strict inequalities count. Moving to an endpoint illustrates why a tie matters.</p>
+</section>
+<footer>Measured panels from <a href="https://doi.org/10.1038/s41467-026-78471-3">Norton-Baker et al.</a> and <a href="https://doi.org/10.1038/s41467-022-35237-x">Erickson et al.</a> The earlier rounds exclude all final-round sequences. Capped values are lower bounds. No new experimental data were collected.</footer>
+</main>
+<script>
+const D=__STUDY_DATA__;
+const get=id=>document.getElementById(id), num=x=>Number(x).toLocaleString('en-US'), pct=x=>(Number(x)*100).toFixed(1)+'%';
+const factors=['temperature','medium','material'];
+const shortlist=D.shortlist;
+const tag=i=>'D'+String(i+1).padStart(2,'0');
+const pickers=shortlist.seed.map((index,slot)=>{
+ const label=document.createElement('label'), select=document.createElement('select');
+ label.textContent='Design '+(slot+1);
+ shortlist.items.forEach((r,i)=>select.add(new Option(tag(i)+' · Level '+r.level,i)));
+ select.value=index;select.onchange=inspectFive;label.append(select);get('five').append(label);
+ return select;
+});
+function opposed(a,b) {
+ const x=shortlist.items[a],y=shortlist.items[b];
+ const sum=w=>w[0]+w[1];
+ const gap=x.readings.map((r,i)=>sum(r)-sum(y.readings[i]));
+ const best=gap.indexOf(Math.max(...gap));
+ if(gap[best]<=0)throw Error('Inconsistent layer');
+ const first=x.readings[best],second=y.readings[best];
+ const separate=Math.min(...first)>Math.max(...second);
+ return shortlist.settings[best]+' · '+tag(a)+' leads '+tag(b)+' by '+(gap[best]/200).toFixed(3)+' mM per mg. '+(separate?'Duplicate ranges separate.':'Duplicate ranges touch or overlap.');
+}
+function inspectFive(){
+ const picks=pickers.map(s=>+s.value);
+ const pair=picks.find((i,k)=>picks.slice(k+1).some(j=>shortlist.items[i].level===shortlist.items[j].level));
+ const a=pair,b=picks.find(j=>j!==a&&shortlist.items[a].level===shortlist.items[j].level);
+ pickers.forEach(s=>Array.from(s.options).forEach(o=>o.disabled=picks.includes(+o.value)&&+s.value!==+o.value));
+ const dest=get('proof');dest.replaceChildren();
+ function line(t,c,v){const e=document.createElement(t);e.className=c;e.textContent=v;dest.append(e)}
+ line('strong','',tag(a)+' and '+tag(b)+' share level '+shortlist.items[a].level+'.');
+ line('div','example',opposed(a,b));line('div','example',opposed(b,a));
+ line('div','small','Largest observed mean difference each way. Source labels in selection order');
+ for(const i of picks) line('div','small',tag(i)+' · '+shortlist.items[i].label);
+}
+inspectFive();
+function ranking(){
+ const panel=get('panel').value, outside=panel==='Erickson';
+ get('stress').textContent=outside?'Separated SD ranges':'Separated duplicates';
+ get('mediumText').textContent=outside?'Buffer':'pH';
+ const view=get('view').value==='mean'?'mean':outside?'sd_stress':'envelope';
+ const context=factors.filter(key=>get(key).checked).join('+')||'none';
+ const match=r=>r.panel===panel && r.view===view;
+ const r=D.rank.find(r=>match(r)&&r.context===context);
+ get('rate').textContent=pct(r.agreement);
+ get('fill').style.width=pct(r.agreement);
+ get('loss').textContent=num(r.unavoidable)+' of '+num(r.votes)+' votes must disagree';
+ get('cycle').textContent=num(r.cycle_cost)+' disagreements arise from imposing a consistent order on the pairwise choices.';
+ const box=get('bars');box.replaceChildren();
+ const labels={material:'PET form',temperature:'Temperature',medium:outside?'Buffer':'pH'};
+ D.factors.filter(match).sort((a,b)=>b.mean_recovered-a.mean_recovered).forEach(row=>{
+  const div=document.createElement('div');div.className='row';
+  const left=document.createElement('span');left.textContent=labels[row.factor];
+  const bar=document.createElement('div');bar.className='bar';
+  const fill=document.createElement('i');fill.style.width=pct(row.share_of_recoverable);bar.append(fill);
+  const right=document.createElement('strong');right.textContent=pct(row.share_of_recoverable);
+  div.append(left,bar,right);box.append(div);
+ });
+ get('context').textContent=(r.unavoidable==='0'?'A separate order for each setting can match every strict comparison by construction. ':'These are exact upper limits after seeing the data. ')+(panel==='RND2'?'Many pairs tie in round 2. pH accounts for most remaining disagreements. ':'')+'The percentages measure agreement within this panel, without testing future activity or PET conversion.';
+}
+for(const [i,r] of D.examples.entries()){
+ const opt=new Option(r.background+' · pH '+r.ph,i);
+ get('example').add(opt);
+ if(r.background==='PF02'&&r.ph==='5.5')opt.selected=true;
+}
+function show(){
+ const r=D.examples[+get('example').value], k=get('mat').value, lo=+r[k+'_low'],hi=+r[k+'_high'];
+ const a=get('reading'),v=+a.value, reading=Math.max(0,lo+(hi-lo)*v/100);
+ const endpoint=letter=>+r[letter+'_direction']>0?[r[letter+'_low'],r[letter+'_high']]:[r[letter+'_high'],r[letter+'_low']];
+ get('anchors').textContent='Film '+endpoint('F').join(' → ')+'    /    Powder '+endpoint('C').join(' → ');
+ get('value').textContent=reading.toFixed(3);
+ a.setAttribute('aria-valuetext',reading.toFixed(3)+' mM per mg');
+ const ok=v>0 && v<100;
+ get('answer').textContent=ok?'At least one step must reverse.':'A reversal remains undecided.';
+ get('why').textContent=ok?'The intermediate is strictly inside the measured gap. Both steps follow the same direction on this material. At least one step on the other material must go the opposite way.':'The hidden material could give a path with or without a reversal. A tie or an outside value on the visible material cannot settle this question.';
+}
+['panel','view',...factors].forEach(k=>get(k).onchange=ranking);
+['example','mat'].forEach(k=>get(k).onchange=show);
+get('reading').oninput=show;ranking();show();
+</script>
+</html>
